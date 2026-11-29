@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#24255C">
     <title>AINEX - Giải pháp kỹ thuật toàn diện</title>
     
     <!-- Load Google Fonts: Inter -->
@@ -51,7 +52,36 @@
     </script>
     
     <style>
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            overflow-x: clip;
+        }
+
+        body {
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            overflow-x: clip;
+        }
+
+        a, button, input, select, textarea {
+            touch-action: manipulation;
+        }
+
+        .mobile-menu-panel {
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .animate-fade-in-up,
+            .animate-fade-in,
+            .animate-pulse-slow {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
         
         /* Custom styles cho các hiệu ứng hình học nền */
         .hero-bg-shape {
@@ -165,7 +195,7 @@
 
                 <!-- Mobile/Tablet menu button -->
                 <div class="flex items-center lg:hidden">
-                    <button id="mobile-menu-button" aria-label="Mở menu điều hướng" class="text-ainex-blue hover:text-ainex-orange focus:outline-none p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
+                    <button id="mobile-menu-button" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-menu" class="text-ainex-blue hover:text-ainex-orange focus:outline-none p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-gray-100 active:bg-gray-100 transition-colors">
                         <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -175,16 +205,16 @@
         </div>
 
         <!-- Mobile/Tablet Menu (Hidden by default) -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-2xl">
-            <div class="px-4 pt-2 pb-6 space-y-2">
-                <a href="#" class="block px-4 py-3 text-ainex-orange font-bold text-sm uppercase bg-orange-50 rounded-lg">Trang chủ</a>
-                <a href="#gioi-thieu" class="block px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 hover:text-ainex-blue rounded-lg transition-colors">Giới thiệu</a>
-                <a href="#giai-phap" class="block px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 hover:text-ainex-blue rounded-lg transition-colors">Giải pháp</a>
-                <a href="#giai-phap" class="block px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 hover:text-ainex-blue rounded-lg transition-colors">Sản phẩm</a>
-                <a href="#du-an" class="block px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 hover:text-ainex-blue rounded-lg transition-colors">Dự án</a>
-                <a href="#lien-he" class="block px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 hover:text-ainex-blue rounded-lg transition-colors">Liên hệ</a>
-                <div class="mt-6 pt-6 border-t border-gray-100">
-                    <a href="#lien-he" class="w-full text-center bg-ainex-blue text-white font-semibold py-4 px-4 rounded-lg flex items-center justify-center shadow-md">
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain mobile-menu-panel">
+            <div class="px-4 pt-3 pb-6 space-y-1.5">
+                <a href="#" class="flex items-center min-h-[44px] px-4 py-3 text-ainex-orange font-bold text-sm uppercase bg-orange-50 rounded-lg">Trang chủ</a>
+                <a href="#gioi-thieu" class="flex items-center min-h-[44px] px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 active:bg-gray-100 hover:text-ainex-blue rounded-lg transition-colors">Giới thiệu</a>
+                <a href="#giai-phap" class="flex items-center min-h-[44px] px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 active:bg-gray-100 hover:text-ainex-blue rounded-lg transition-colors">Giải pháp</a>
+                <a href="#giai-phap" class="flex items-center min-h-[44px] px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 active:bg-gray-100 hover:text-ainex-blue rounded-lg transition-colors">Sản phẩm</a>
+                <a href="#du-an" class="flex items-center min-h-[44px] px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 active:bg-gray-100 hover:text-ainex-blue rounded-lg transition-colors">Dự án</a>
+                <a href="#lien-he" class="flex items-center min-h-[44px] px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 active:bg-gray-100 hover:text-ainex-blue rounded-lg transition-colors">Liên hệ</a>
+                <div class="mt-4 pt-4 border-t border-gray-100">
+                    <a href="#lien-he" class="w-full min-h-[48px] text-center bg-ainex-blue active:bg-ainex-dark text-white font-semibold py-3.5 px-4 rounded-lg flex items-center justify-center shadow-md">
                         LIÊN HỆ TƯ VẤN <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </a>
                 </div>
@@ -203,40 +233,40 @@
             </div>
 
             <!-- Content Container -->
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full pt-16 pb-24 lg:pt-0 lg:pb-0 content-relative">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-0 lg:pb-0 content-relative">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                     
                     <!-- Left: Text Content -->
-                    <div class="max-w-lg lg:max-w-xl z-10 glass-panel lg:bg-transparent lg:backdrop-blur-none p-8 sm:p-10 lg:p-0 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] lg:shadow-none opacity-0 animate-fade-in-up">
-                        <div class="inline-flex items-center gap-2 rounded-full bg-ainex-blue/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-ainex-blue mb-6">
+                    <div class="max-w-lg lg:max-w-xl z-10 glass-panel lg:bg-transparent lg:backdrop-blur-none p-6 sm:p-10 lg:p-0 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] lg:shadow-none opacity-0 animate-fade-in-up">
+                        <div class="inline-flex items-center gap-2 rounded-full bg-ainex-blue/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-ainex-blue mb-5">
                             <span class="h-2 w-2 rounded-full bg-ainex-orange"></span>
                             Chuẩn kỹ thuật quốc tế
                         </div>
-                        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.15] tracking-tight mb-6">
+                        <h1 class="text-[30px] sm:text-5xl lg:text-[54px] font-extrabold leading-[1.18] tracking-tight mb-5">
                             <span class="block text-ainex-blue mb-2 drop-shadow-sm">GIẢI PHÁP KỸ THUẬT</span>
                             <span class="block text-transparent bg-clip-text bg-gradient-to-r from-ainex-orange to-red-500 drop-shadow-sm">TOÀN DIỆN &amp; BỀN VỮNG</span>
                         </h1>
-                        <p class="text-gray-600 text-lg mb-8 leading-relaxed font-medium max-w-md">
+                        <p class="text-gray-600 text-base sm:text-lg mb-7 leading-relaxed font-medium max-w-md">
                             AINEX cung cấp các giải pháp và sản phẩm chất lượng cao trong lĩnh vực Cơ điện - PCCC - An ninh - Năng lượng, đáp ứng tiêu chuẩn quốc tế.
                         </p>
                         
                         <!-- Action Buttons -->
-                        <div class="flex flex-wrap items-center gap-4">
-                            <a href="#giai-phap" class="group relative inline-flex min-h-[48px] bg-ainex-blue hover:bg-ainex-dark text-white text-base font-semibold py-3.5 px-7 rounded-md items-center transition-all duration-300 shadow-[0_4px_14px_0_rgba(36,37,92,0.39)] hover:shadow-[0_8px_25px_rgba(36,37,92,0.35)] transform hover:-translate-y-0.5 overflow-hidden">
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+                            <a href="#giai-phap" class="group relative w-full sm:w-auto inline-flex justify-center min-h-[48px] bg-ainex-blue hover:bg-ainex-dark active:bg-ainex-dark text-white text-base font-semibold py-3.5 px-7 rounded-md items-center transition-all duration-300 shadow-[0_4px_14px_0_rgba(36,37,92,0.39)] hover:shadow-[0_8px_25px_rgba(36,37,92,0.35)] transform hover:-translate-y-0.5 overflow-hidden">
                                 <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10"></span>
                                 <span class="relative flex items-center">
                                     KHÁM PHÁ GIẢI PHÁP 
                                     <svg class="w-5 h-5 ml-2 relative transform group-hover:translate-x-1.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                                 </span>
                             </a>
-                            <a href="#du-an" class="inline-flex min-h-[48px] items-center rounded-md border border-gray-300 bg-white/90 px-6 py-3.5 text-base font-semibold text-ainex-blue hover:border-ainex-blue hover:bg-white transition-all">
+                            <a href="#du-an" class="w-full sm:w-auto inline-flex justify-center min-h-[48px] items-center rounded-md border border-gray-300 bg-white/90 px-6 py-3.5 text-base font-semibold text-ainex-blue hover:border-ainex-blue hover:bg-white active:bg-gray-50 transition-all">
                                 Dự án tiêu biểu
                             </a>
                         </div>
                     </div>
                     
                     <!-- Right: Image for Mobile/Tablet only -->
-                    <div class="lg:hidden w-full h-[350px] sm:h-[450px] relative rounded-3xl overflow-hidden shadow-2xl opacity-0 animate-fade-in-up delay-200">
+                    <div class="lg:hidden w-full h-[260px] sm:h-[400px] relative rounded-3xl overflow-hidden shadow-2xl opacity-0 animate-fade-in-up delay-200">
                         <div class="absolute inset-0 bg-gradient-to-tr from-ainex-blue/80 to-ainex-orange/50 mix-blend-multiply z-10"></div>
                         <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop" alt="Tòa nhà văn phòng hiện đại" class="absolute inset-0 w-full h-full object-cover">
                     </div>
@@ -553,7 +583,7 @@
         <section id="lien-he" class="py-20 lg:py-24 bg-white scroll-mt-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="rounded-3xl bg-ainex-blue overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
-                    <div class="lg:col-span-5 p-8 sm:p-12 text-white flex flex-col justify-between bg-gradient-to-br from-ainex-blue to-ainex-dark">
+                    <div class="lg:col-span-5 p-6 sm:p-12 text-white flex flex-col justify-between bg-gradient-to-br from-ainex-blue to-ainex-dark">
                         <div>
                             <span class="inline-block text-xs font-bold uppercase tracking-widest text-ainex-orange mb-3">Liên hệ tư vấn</span>
                             <h2 class="text-3xl font-extrabold leading-tight mb-4">Sẵn sàng đồng hành cùng dự án của bạn</h2>
@@ -579,21 +609,21 @@
                         </div>
                     </div>
 
-                    <div class="lg:col-span-7 p-8 sm:p-12 bg-white">
+                    <div class="lg:col-span-7 p-6 sm:p-12 bg-white">
                         <form id="contact-form" class="space-y-5">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                 <div>
                                     <label for="fullname" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Họ và tên</label>
-                                    <input id="fullname" type="text" required placeholder="Nguyễn Văn A" class="w-full min-h-[44px] rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20">
+                                    <input id="fullname" type="text" required placeholder="Nguyễn Văn A" class="w-full min-h-[44px] rounded-lg border border-gray-300 px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20">
                                 </div>
                                 <div>
                                     <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Số điện thoại / Email</label>
-                                    <input id="phone" type="text" required placeholder="0901 234 567" class="w-full min-h-[44px] rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20">
+                                    <input id="phone" type="text" required placeholder="0901 234 567" class="w-full min-h-[44px] rounded-lg border border-gray-300 px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20">
                                 </div>
                             </div>
                             <div>
                                 <label for="service" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Giải pháp quan tâm</label>
-                                <select id="service" class="w-full min-h-[44px] rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-900 bg-white focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20">
+                                <select id="service" class="w-full min-h-[44px] rounded-lg border border-gray-300 px-4 py-2.5 text-base sm:text-sm text-gray-900 bg-white focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20">
                                     <option>Hệ thống PCCC</option>
                                     <option>Kiểm soát an ninh</option>
                                     <option>Hệ thống điện &amp; Năng lượng</option>
@@ -602,10 +632,10 @@
                             </div>
                             <div>
                                 <label for="message" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Nội dung yêu cầu</label>
-                                <textarea id="message" rows="3" placeholder="Mô tả ngắn quy mô hoặc nhu cầu dự án của bạn..." class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-gray-900 focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20"></textarea>
+                                <textarea id="message" rows="3" placeholder="Mô tả ngắn quy mô hoặc nhu cầu dự án của bạn..." class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20"></textarea>
                             </div>
                             <div class="flex flex-wrap items-center justify-between gap-4">
-                                <button type="submit" class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-ainex-orange px-7 py-3 text-sm font-bold text-white hover:bg-orange-600 transition-colors shadow-md">
+                                <button type="submit" class="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-md bg-ainex-orange px-7 py-3 text-sm font-bold text-white hover:bg-orange-600 active:bg-orange-700 transition-colors shadow-md">
                                     Gửi yêu cầu tư vấn
                                 </button>
                                 <span id="form-feedback" class="hidden text-sm font-semibold text-green-700">✓ Đã ghi nhận yêu cầu! Kỹ sư AINEX sẽ liên hệ sớm.</span>
@@ -618,7 +648,7 @@
     </main>
     
     <!-- Corporate Footer -->
-    <footer class="bg-ainex-light border-t border-gray-200 py-12">
+    <footer class="bg-ainex-light border-t border-gray-200 pt-12 pb-[calc(3rem+env(safe-area-inset-bottom))]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-200">
                 <div>
@@ -658,6 +688,7 @@
             function closeMobileMenu() {
                 menu.classList.add('hidden');
                 menu.classList.remove('animate-fade-in-up');
+                btn.setAttribute('aria-expanded', 'false');
             }
 
             // Xử lý ẩn/hiện menu trên mobile với hiệu ứng fade
@@ -665,6 +696,7 @@
                 if (menu.classList.contains('hidden')) {
                     menu.classList.remove('hidden');
                     menu.classList.add('animate-fade-in-up');
+                    btn.setAttribute('aria-expanded', 'true');
                 } else {
                     closeMobileMenu();
                 }
