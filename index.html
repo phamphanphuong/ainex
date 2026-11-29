@@ -118,47 +118,42 @@
                 </div>
 
                 <!-- Desktop Navigation với hiệu ứng trượt vạch cam -->
-                <nav class="hidden md:flex space-x-8 items-center h-full">
+                <nav class="hidden lg:flex space-x-6 xl:space-x-8 items-center h-full">
                     <!-- Nút active -->
-                    <a href="#" class="relative h-full flex items-center group">
+                    <a href="#" class="relative h-full flex items-center group whitespace-nowrap">
                         <span class="text-ainex-orange font-bold text-sm tracking-wide uppercase transition-colors">Trang chủ</span>
                         <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-ainex-orange rounded-t-md"></span>
                     </a>
                     
-                    <a href="#" class="relative h-full flex items-center group">
+                    <a href="#gioi-thieu" class="relative h-full flex items-center group whitespace-nowrap">
                         <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Giới thiệu</span>
                         <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
                     </a>
                     
-                    <a href="#" class="relative h-full flex items-center group">
+                    <a href="#giai-phap" class="relative h-full flex items-center group whitespace-nowrap">
                         <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Giải pháp</span>
                         <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
                     </a>
                     
-                    <a href="#" class="relative h-full flex items-center group">
+                    <a href="#giai-phap" class="relative h-full flex items-center group whitespace-nowrap">
                         <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Sản phẩm</span>
                         <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
                     </a>
                     
-                    <a href="#" class="relative h-full flex items-center group">
+                    <a href="#du-an" class="relative h-full flex items-center group whitespace-nowrap">
                         <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Dự án</span>
                         <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
                     </a>
                     
-                    <a href="#" class="relative h-full flex items-center group">
-                        <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Tin tức</span>
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    
-                    <a href="#" class="relative h-full flex items-center group">
+                    <a href="#lien-he" class="relative h-full flex items-center group whitespace-nowrap">
                         <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Liên hệ</span>
                         <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
                     </a>
                 </nav>
 
                 <!-- CTA Button với hiệu ứng Glow -->
-                <div class="hidden md:flex items-center">
-                    <a href="#" class="group relative bg-ainex-blue text-white text-sm font-semibold py-3 px-6 rounded-md flex items-center transition-all shadow-[0_4px_14px_0_rgba(36,37,92,0.39)] hover:shadow-[0_6px_20px_rgba(36,37,92,0.23)] hover:-translate-y-[1px] overflow-hidden">
+                <div class="hidden lg:flex items-center">
+                    <a href="#lien-he" class="group relative bg-ainex-blue text-white text-sm font-semibold py-3 px-6 rounded-md flex items-center whitespace-nowrap transition-all shadow-[0_4px_14px_0_rgba(36,37,92,0.39)] hover:shadow-[0_6px_20px_rgba(36,37,92,0.23)] hover:-translate-y-[1px] overflow-hidden">
                         <!-- Hiệu ứng dải sáng lướt qua (Shine effect) -->
                         <div class="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg]"></div>
                         <span class="relative flex items-center">
@@ -168,9 +163,9 @@
                     </a>
                 </div>
 
-                <!-- Mobile menu button -->
-                <div class="flex items-center md:hidden">
-                    <button id="mobile-menu-button" class="text-ainex-blue hover:text-ainex-orange focus:outline-none p-2 transition-colors">
+                <!-- Mobile/Tablet menu button -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-button" aria-label="Mở menu điều hướng" class="text-ainex-blue hover:text-ainex-orange focus:outline-none p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors">
                         <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -179,8 +174,8 @@
             </div>
         </div>
 
-        <!-- Mobile Menu (Hidden by default) -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-2xl">
+        <!-- Mobile/Tablet Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-2xl">
             <div class="px-4 pt-2 pb-6 space-y-2">
                 <a href="#" class="block px-4 py-3 text-ainex-orange font-bold text-sm uppercase bg-orange-50 rounded-lg">Trang chủ</a>
                 <a href="#" class="block px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 hover:text-ainex-blue rounded-lg transition-colors">Giới thiệu</a>
@@ -443,12 +438,12 @@
     <!-- Simple Elegant Footer -->
     <footer class="bg-white border-t border-gray-100 py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-            <div class="mb-4 md:mb-0">
+            <div class="mb-2 md:mb-0">
                 &copy; 2026 AINEX. Tất cả các quyền được bảo lưu.
             </div>
-            <div class="flex space-x-6">
-                <a href="#" class="hover:text-ainex-orange transition-colors">Chính sách bảo mật</a>
-                <a href="#" class="hover:text-ainex-orange transition-colors">Điều khoản dịch vụ</a>
+            <div class="flex space-x-2">
+                <a href="#" class="inline-flex items-center min-h-[44px] px-3 hover:text-ainex-orange transition-colors">Chính sách bảo mật</a>
+                <a href="#" class="inline-flex items-center min-h-[44px] px-3 hover:text-ainex-orange transition-colors">Điều khoản dịch vụ</a>
             </div>
         </div>
     </footer>
