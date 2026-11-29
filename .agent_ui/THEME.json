@@ -1,0 +1,17 @@
+{
+  "project": "AINEX - Giải pháp kỹ thuật toàn diện",
+  "mode": "brownfield",
+  "colors": {
+    "primary": "#24255C",
+    "primaryDark": "#1C1D4A",
+    "accent": "#F05A28",
+    "background": "#FFFFFF",
+    "backgroundLight": "#F8F9FA",
+    "textPrimary": "#1F2937",
+    "textSecondary": "#6B7280",
+    "border": "#E5E7EB"
+  },
+  "typography": {
+    "fontFamilySans": "'Inter', sans-serif"
+  }
+}
