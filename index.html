@@ -655,22 +655,30 @@
             const btn = document.getElementById('mobile-menu-button');
             const menu = document.getElementById('mobile-menu');
 
+            function closeMobileMenu() {
+                menu.classList.add('hidden');
+                menu.classList.remove('animate-fade-in-up');
+            }
+
             // Xử lý ẩn/hiện menu trên mobile với hiệu ứng fade
             btn.addEventListener('click', () => {
-                if(menu.classList.contains('hidden')) {
+                if (menu.classList.contains('hidden')) {
                     menu.classList.remove('hidden');
                     menu.classList.add('animate-fade-in-up');
                 } else {
-                    menu.classList.add('hidden');
-                    menu.classList.remove('animate-fade-in-up');
+                    closeMobileMenu();
                 }
+            });
+
+            // Đóng menu khi chọn một mục trong menu
+            menu.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', closeMobileMenu);
             });
 
             // Đóng menu khi click ra ngoài
             document.addEventListener('click', (event) => {
                 if (!btn.contains(event.target) && !menu.contains(event.target)) {
-                    menu.classList.add('hidden');
-                    menu.classList.remove('animate-fade-in-up');
+                    closeMobileMenu();
                 }
             });
 
