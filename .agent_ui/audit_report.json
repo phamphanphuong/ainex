@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-11-29T03:09:52.126582+00:00",
+  "url": "http://127.0.0.1:8766/index.html",
+  "score": 100,
+  "guardrails_passed": true,
+  "violations": [],
+  "screenshots": {
+    "mobile": "D:/2026 Anex/website/.agent_ui/audit_screenshots/mobile.png",
+    "tablet": "D:/2026 Anex/website/.agent_ui/audit_screenshots/tablet.png",
+    "desktop": "D:/2026 Anex/website/.agent_ui/audit_screenshots/desktop.png"
+  },
+  "viewports": {
+    "mobile": {
+      "scrollWidth": 375,
+      "clientWidth": 375,
+      "horizontalOverflow": false,
+      "overflowDelta": 0,
+      "overflowElements": [],
+      "missingAltImages": [],
+      "smallTouchTargets": []
+    },
+    "tablet": {
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "horizontalOverflow": false,
+      "overflowDelta": 0,
+      "overflowElements": [],
+      "missingAltImages": [],
+      "smallTouchTargets": []
+    },
+    "desktop": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "horizontalOverflow": false,
+      "overflowDelta": 0,
+      "overflowElements": [],
+      "missingAltImages": [],
+      "smallTouchTargets": []
+    }
+  }
+}
