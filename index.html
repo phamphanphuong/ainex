@@ -163,34 +163,58 @@
           <nav aria-label="Điều hướng chính" class="flex items-center justify-between bg-aanex-navy px-4 text-white">
             <ul class="flex items-center divide-x divide-white/15">
               <li>
-                <a href="#top" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider text-aanex-orange transition-colors hover:text-white">Trang chủ</a>
+                <a href="#top" aria-current="page" class="relative inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:text-orange-300">
+                  <span>Trang chủ</span>
+                  <span class="absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[#F05A28]"></span>
+                </a>
               </li>
               <li>
-                <a href="#gioi-thieu" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">Giới thiệu</a>
+                <a href="#gioi-thieu" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider text-slate-100 transition-colors hover:text-orange-300">Giới thiệu</a>
               </li>
               <li class="group relative">
-                <a href="#san-pham" class="inline-flex min-h-[48px] items-center gap-1 px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">
+                <a href="#san-pham" class="inline-flex min-h-[48px] items-center gap-1 px-3.5 text-xs font-bold uppercase tracking-wider text-slate-100 transition-colors hover:text-orange-300">
                   <span>Sản phẩm</span>
-                  <svg class="h-3.5 w-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  <svg class="h-3.5 w-3.5 opacity-80 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                 </a>
-                <div class="invisible absolute left-0 top-full z-40 w-72 translate-y-1 rounded-b-xl border border-slate-200 bg-white py-2 text-slate-800 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <a href="product.html?id=asd" class="block px-4 py-2.5 text-xs font-semibold hover:bg-aanex-muted hover:text-aanex-orange">Sản phẩm ASD (SecuriSmoke)</a>
-                  <a href="product.html?id=kho-lanh" class="block px-4 py-2.5 text-xs font-semibold hover:bg-aanex-muted hover:text-aanex-orange">Báo cháy kho lạnh (ASD 535/533/531)</a>
-                  <a href="product.html?id=dia-chi" class="block px-4 py-2.5 text-xs font-semibold hover:bg-aanex-muted hover:text-aanex-orange">Báo cháy địa chỉ Securiton</a>
-                  <a href="product.html?id=do-nhay-cao" class="block px-4 py-2.5 text-xs font-semibold hover:bg-aanex-muted hover:text-aanex-orange">Báo cháy độ nhạy cao (HSSD / HSHD)</a>
+                <div class="invisible absolute left-0 top-full z-40 w-80 translate-y-1 rounded-b-xl border border-slate-200 bg-white py-2 text-slate-800 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <a href="product.html?id=asd" class="block px-4 py-2.5 hover:bg-aanex-muted">
+                    <div class="text-xs font-bold text-aanex-navy">SẢN PHẨM ASD</div>
+                    <div class="text-[11px] text-aanex-gray">Đầu báo khói hút chủ động SecuriSmoke</div>
+                  </a>
+                  <a href="product.html?id=kho-lanh" class="block px-4 py-2.5 hover:bg-aanex-muted">
+                    <div class="text-xs font-bold text-aanex-navy">BÁO CHÁY KHO LẠNH</div>
+                    <div class="text-[11px] text-aanex-gray">Giải pháp ASD 535/533/531 cho kho -30°C</div>
+                  </a>
+                  <a href="product.html?id=dia-chi" class="block px-4 py-2.5 hover:bg-aanex-muted">
+                    <div class="text-xs font-bold text-aanex-navy">BÁO CHÁY ĐỊA CHỈ</div>
+                    <div class="text-[11px] text-aanex-gray">Tủ SCP 500/2000/3000 &amp; đầu báo MCD 573X</div>
+                  </a>
+                  <a href="product.html?id=do-nhay-cao" class="block px-4 py-2.5 hover:bg-aanex-muted">
+                    <div class="text-xs font-bold text-aanex-navy">BÁO CHÁY ĐỘ NHẠY CAO</div>
+                    <div class="text-[11px] text-aanex-gray">HSSD / VESDA chuẩn EN 54-20 Class A, B</div>
+                  </a>
+                </div>
+              </li>
+              <li class="group relative">
+                <a href="#thanh-tuu" class="inline-flex min-h-[48px] items-center gap-1 px-3.5 text-xs font-bold uppercase tracking-wider text-slate-100 transition-colors hover:text-orange-300">
+                  <span>Giải pháp</span>
+                  <svg class="h-3.5 w-3.5 opacity-80 transition-transform group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </a>
+                <div class="invisible absolute left-0 top-full z-40 w-64 translate-y-1 rounded-b-xl border border-slate-200 bg-white py-2 text-slate-800 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <a href="#san-pham" class="block px-4 py-2 text-xs font-semibold text-aanex-navy hover:bg-aanex-muted hover:text-aanex-orange">Hệ thống PCCC báo cháy sớm</a>
+                  <a href="#thanh-tuu" class="block px-4 py-2 text-xs font-semibold text-aanex-navy hover:bg-aanex-muted hover:text-aanex-orange">Kiểm soát an ninh thông minh</a>
+                  <a href="#thanh-tuu" class="block px-4 py-2 text-xs font-semibold text-aanex-navy hover:bg-aanex-muted hover:text-aanex-orange">Hệ thống điện &amp; Năng lượng</a>
+                  <a href="#thanh-tuu" class="block px-4 py-2 text-xs font-semibold text-aanex-navy hover:bg-aanex-muted hover:text-aanex-orange">Cơ điện lạnh công nghiệp</a>
                 </div>
               </li>
               <li>
-                <a href="#thanh-tuu" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">Giải pháp</a>
+                <a href="#du-an" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider text-slate-100 transition-colors hover:text-orange-300">Dự án</a>
               </li>
               <li>
-                <a href="#du-an" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">Dự án</a>
+                <a href="#ung-dung" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider text-slate-100 transition-colors hover:text-orange-300">Ứng dụng</a>
               </li>
               <li>
-                <a href="#ung-dung" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">Ứng dụng</a>
-              </li>
-              <li>
-                <a href="#lien-he" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">Liên hệ</a>
+                <a href="#lien-he" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider text-slate-100 transition-colors hover:text-orange-300">Liên hệ</a>
               </li>
             </ul>
           </nav>
@@ -201,9 +225,17 @@
     <!-- Mobile Navigation Drawer -->
     <nav id="mobile-nav" aria-label="Menu di động" class="hidden border-t border-slate-200 bg-white px-4 py-3 shadow-lg lg:hidden">
       <div class="flex flex-col gap-1">
-        <a href="#top" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-bold text-aanex-orange hover:bg-aanex-muted">Trang chủ</a>
+        <a href="#top" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg bg-orange-50 px-3 text-sm font-bold text-aanex-orange">Trang chủ</a>
         <a href="#gioi-thieu" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-aanex-muted">Giới thiệu về AANEX</a>
-        <a href="#san-pham" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-aanex-muted">Sản phẩm &amp; Báo cháy sớm</a>
+        <div class="rounded-lg border border-aanex-border bg-aanex-light p-2">
+          <a href="#san-pham" class="mobile-link inline-flex min-h-[44px] w-full items-center px-2 text-sm font-bold text-aanex-navy">Sản phẩm chủ lực</a>
+          <div class="flex flex-col pl-2">
+            <a href="product.html?id=asd" class="mobile-link inline-flex min-h-[44px] items-center px-2 text-xs font-medium text-aanex-gray hover:text-aanex-orange">• Sản phẩm ASD (SecuriSmoke)</a>
+            <a href="product.html?id=kho-lanh" class="mobile-link inline-flex min-h-[44px] items-center px-2 text-xs font-medium text-aanex-gray hover:text-aanex-orange">• Báo cháy kho lạnh</a>
+            <a href="product.html?id=dia-chi" class="mobile-link inline-flex min-h-[44px] items-center px-2 text-xs font-medium text-aanex-gray hover:text-aanex-orange">• Báo cháy địa chỉ Securiton</a>
+            <a href="product.html?id=do-nhay-cao" class="mobile-link inline-flex min-h-[44px] items-center px-2 text-xs font-medium text-aanex-gray hover:text-aanex-orange">• Báo cháy độ nhạy cao</a>
+          </div>
+        </div>
         <a href="#nang-luc" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-aanex-muted">Năng lực &amp; Tiêu chuẩn</a>
         <a href="#du-an" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-aanex-muted">Dự án &amp; Thư viện ảnh</a>
         <a href="#ung-dung" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-aanex-muted">Ứng dụng tiêu biểu</a>
@@ -562,7 +594,7 @@
               <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop&fm=webp&q=75" loading="lazy" decoding="async" alt="Phòng máy trung tâm dữ liệu" class="aspect-[4/3] w-full rounded-lg object-cover" />
               <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=400&auto=format&fit=crop&fm=webp&q=75" loading="lazy" decoding="async" alt="Tổ hợp văn phòng hiện đại" class="aspect-[4/3] w-full rounded-lg object-cover" />
               <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=400&auto=format&fit=crop&fm=webp&q=75" loading="lazy" decoding="async" alt="Trung tâm điều hành giám sát" class="aspect-[4/3] w-full rounded-lg object-cover" />
-              <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?q=80&w=400&auto=format&fit=crop&fm=webp&q=75" loading="lazy" decoding="async" alt="Kho bãi công nghiệp quy mô lớn" class="aspect-[4/3] w-full rounded-lg object-cover" />
+              <img src="assets/products/kho-lanh-2.png" loading="lazy" decoding="async" alt="Sơ đồ kho lạnh công nghiệp" class="aspect-[4/3] w-full rounded-lg object-cover" />
               <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop&fm=webp&q=75" loading="lazy" decoding="async" alt="Bo mạch điều khiển thông minh" class="aspect-[4/3] w-full rounded-lg object-cover" />
               <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop&fm=webp&q=75" loading="lazy" decoding="async" alt="Kỹ sư vận hành thiết bị" class="aspect-[4/3] w-full rounded-lg object-cover" />
               <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400&auto=format&fit=crop&fm=webp&q=75" loading="lazy" decoding="async" alt="Thi công hạ tầng cơ điện" class="aspect-[4/3] w-full rounded-lg object-cover" />
@@ -663,7 +695,7 @@
 
         <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <a href="#prod-kho-lanh" class="chamfer-card group relative block h-64 overflow-hidden rounded-xl bg-aanex-navy">
-            <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?q=80&w=600&auto=format&fit=crop&fm=webp&q=75" loading="lazy" decoding="async" alt="Ứng dụng báo cháy sớm cho kho lạnh" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <img src="assets/products/kho-lanh-2.png" loading="lazy" decoding="async" alt="Ứng dụng báo cháy sớm cho kho lạnh" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <div class="absolute inset-0 bg-gradient-to-t from-aanex-dark/90 via-aanex-dark/30 to-transparent"></div>
             <div class="absolute bottom-4 left-4 right-8 text-white">
               <h3 class="text-sm font-bold leading-snug">Bảo vệ cháy sớm kho lạnh &amp; logistics</h3>
