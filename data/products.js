@@ -122,7 +122,7 @@ window.AANEX_PRODUCTS = [
     image: 'assets/products/do-nhay-cao-asd.png',
     gallery: [
       { src: 'assets/products/do-nhay-cao-asd.png', alt: 'Thiết bị báo cháy độ nhạy cao ASD Securiton' },
-      { src: 'assets/products/do-nhay-cao-dc.png', alt: 'Ứng dụng báo cháy độ nhạy cao trong trung tâm dữ liệu' },
+      { src: 'assets/products/do-nhay-cao-dc.webp', alt: 'Ứng dụng báo cháy độ nhạy cao trong trung tâm dữ liệu' },
     ],
     sourceUrl: 'https://gvsi.vn/giai-phap-bao-chay-do-nhay-cao',
     keywords: 'độ nhạy cao hssd asd vesda hshd siêu nhạy nfpa 72 data center rack server',

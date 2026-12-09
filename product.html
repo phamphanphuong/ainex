@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#24255C" />
   <title>Chi tiết sản phẩm — AANEX</title>
+  <meta id="meta-desc" name="description" content="Thông số kỹ thuật và giải pháp ứng dụng thiết bị báo cháy sớm Securiton do AANEX tư vấn và triển khai." />
+  <meta property="og:type" content="product" />
+  <meta property="og:site_name" content="AANEX" />
+  <meta id="og-title" property="og:title" content="Chi tiết sản phẩm — AANEX" />
+  <meta id="og-desc" property="og:description" content="Thông số kỹ thuật và giải pháp ứng dụng thiết bị báo cháy sớm Securiton do AANEX tư vấn và triển khai." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -188,6 +193,20 @@
       if (!product) return;
 
       document.title = `${product.name} — AANEX`;
+      document.getElementById('meta-desc')?.setAttribute('content', product.shortDesc);
+      document.getElementById('og-title')?.setAttribute('content', `${product.name} — AANEX`);
+      document.getElementById('og-desc')?.setAttribute('content', product.shortDesc);
+      const ldJson = document.createElement('script');
+      ldJson.type = 'application/ld+json';
+      ldJson.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        description: product.fullDesc,
+        image: `https://aanex.vn/${product.image}`,
+        brand: { '@type': 'Brand', name: 'Securiton / AANEX' },
+      });
+      document.head.appendChild(ldJson);
       document.getElementById('bc-name').textContent = product.name;
       document.getElementById('prod-badge').textContent = product.badge;
       document.getElementById('prod-title').textContent = product.name;
