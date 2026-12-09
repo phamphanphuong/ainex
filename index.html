@@ -1,730 +1,831 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#24255C">
-    <title>AINEX - Giải pháp kỹ thuật toàn diện</title>
-    
-    <!-- Load Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Load Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Cấu hình Tailwind CSS tuỳ chỉnh (Màu sắc, Font, Hoạt ảnh) -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        ainex: {
-                            blue: '#24255C',   // Xanh navy chủ đạo
-                            dark: '#1C1D4A',   // Xanh navy đậm cho hover
-                            orange: '#F05A28', // Cam nhấn
-                            light: '#F8F9FA',  // Nền sáng
-                            gray: '#6B7280'    // Chữ phụ
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-                        'fade-in': 'fadeIn 1s ease-out forwards',
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(30px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    
-    <style>
-        html {
-            scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
-            overflow-x: clip;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#24255C" />
+  <title>AANEX — Giải pháp kỹ thuật toàn diện &amp; Hệ thống báo cháy sớm</title>
 
-        body {
-            -webkit-tap-highlight-color: transparent;
-            touch-action: manipulation;
-            overflow-x: clip;
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-        a, button, input, select, textarea {
-            touch-action: manipulation;
-        }
-
-        .mobile-menu-panel {
-            -webkit-overflow-scrolling: touch;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .animate-fade-in-up,
-            .animate-fade-in,
-            .animate-pulse-slow {
-                animation: none !important;
-                opacity: 1 !important;
-                transform: none !important;
-            }
-        }
-        
-        /* Custom styles cho các hiệu ứng hình học nền */
-        .hero-bg-shape {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 55%;
-            height: 100%;
-            z-index: 0;
-            overflow: hidden;
-        }
-        
-        .orange-polygon {
-            position: absolute;
-            top: -20%;
-            right: -10%;
-            width: 80%;
-            height: 120%;
-            background-color: #F05A28;
-            transform: rotate(-15deg);
-            z-index: 1;
-            box-shadow: -10px 0 30px rgba(240, 90, 40, 0.3);
-        }
-
-        .building-image {
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 85%;
-            height: 100%;
-            background-image: linear-gradient(135deg, rgba(36, 37, 92, 0.72) 0%, rgba(28, 29, 74, 0.45) 55%, rgba(240, 90, 40, 0.35) 100%), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center;
-            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
-            z-index: 2;
-            box-shadow: -15px 0 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .content-relative { position: relative; z-index: 10; }
-        
-        /* Utility classes cho delay hoạt ảnh */
-        .delay-100 { animation-delay: 100ms; }
-        .delay-200 { animation-delay: 200ms; }
-        .delay-300 { animation-delay: 300ms; }
-        .delay-400 { animation-delay: 400ms; }
-        
-        /* Kính mờ sang trọng */
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-    </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aanex: {
+              navy: '#24255C',
+              dark: '#1C1D4A',
+              orange: '#F05A28',
+              orangeHover: '#D94B1C',
+              light: '#F8F9FA',
+              muted: '#F1F5F9',
+              gray: '#475569',
+              border: '#E2E8F0',
+            },
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    ::selection {
+      background-color: #F05A28;
+      color: #FFFFFF;
+    }
+    :focus-visible {
+      outline: 2px solid #F05A28;
+      outline-offset: 2px;
+    }
+    html, body {
+      overflow-x: clip;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Cắt chéo khối logo giống cấu trúc header 2 tầng */
+    @media (min-width: 1024px) {
+      .logo-diagonal {
+        clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+      }
+    }
+    /* Vát góc dưới bên phải cho thẻ Ứng dụng tiêu biểu */
+    .chamfer-card {
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
+    }
+  </style>
 </head>
-<body class="font-sans antialiased text-gray-800 bg-white selection:bg-ainex-orange selection:text-white overflow-x-hidden">
+<body class="bg-white font-sans text-slate-900 antialiased pb-16 lg:pb-0">
+  <!-- ======================== HEADER 2 TẦNG BẤT ĐỐI XỨNG ======================== -->
+  <header id="site-header" class="sticky top-0 z-50 w-full bg-white shadow-sm transition-all duration-300">
+    <!-- Mobile Header (dưới 1024px) -->
+    <div class="lg:hidden">
+      <div class="flex items-center justify-center gap-2 bg-aanex-muted py-1.5 text-xs font-semibold text-aanex-navy">
+        <svg class="h-3.5 w-3.5 text-aanex-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <a href="tel:19006868" class="inline-flex min-h-[44px] items-center px-2">Hotline: 1900 6868 (24/7)</a>
+      </div>
+      <div class="flex items-center justify-between bg-aanex-navy px-3 py-2 text-white">
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Mở menu điều hướng"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:bg-white/10"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16" />
+            <path d="M4 12h16" />
+            <path d="M4 18h16" />
+          </svg>
+        </button>
 
-    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20">
-            <div class="flex justify-between items-center h-full">
-                
-                <!-- Logo AINEX bằng hình ảnh -->
-                <div class="flex-shrink-0 flex items-center cursor-pointer h-full py-4">
-                    <img src="logo1.png" alt="AINEX Logo" class="h-8 md:h-11 w-auto object-contain transition-transform duration-300 hover:scale-105 origin-left">
-                </div>
+        <a href="#top" class="inline-flex min-h-[44px] items-center rounded-lg bg-white px-3 py-1">
+          <img src="logo1.png" alt="AANEX Logo" class="h-7 w-auto object-contain" />
+        </a>
 
-                <!-- Desktop Navigation với hiệu ứng trượt vạch cam -->
-                <nav class="hidden lg:flex space-x-6 xl:space-x-8 items-center h-full">
-                    <!-- Nút active -->
-                    <a href="#" class="relative h-full flex items-center group whitespace-nowrap">
-                        <span class="text-ainex-orange font-bold text-sm tracking-wide uppercase transition-colors">Trang chủ</span>
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-1 bg-ainex-orange rounded-t-md"></span>
-                    </a>
-                    
-                    <a href="#gioi-thieu" class="relative h-full flex items-center group whitespace-nowrap">
-                        <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Giới thiệu</span>
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    
-                    <a href="#giai-phap" class="relative h-full flex items-center group whitespace-nowrap">
-                        <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Giải pháp</span>
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    
-                    <a href="#giai-phap" class="relative h-full flex items-center group whitespace-nowrap">
-                        <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Sản phẩm</span>
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    
-                    <a href="#du-an" class="relative h-full flex items-center group whitespace-nowrap">
-                        <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Dự án</span>
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                    
-                    <a href="#lien-he" class="relative h-full flex items-center group whitespace-nowrap">
-                        <span class="text-gray-600 group-hover:text-ainex-orange font-semibold text-sm tracking-wide uppercase transition-colors">Liên hệ</span>
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-ainex-orange rounded-t-md transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                </nav>
+        <a
+          href="#lien-he"
+          aria-label="Liên hệ tư vấn"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/40 text-white transition-colors hover:bg-aanex-orange hover:border-aanex-orange"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </a>
+      </div>
+    </div>
 
-                <!-- CTA Button với hiệu ứng Glow -->
-                <div class="hidden lg:flex items-center">
-                    <a href="#lien-he" class="group relative bg-ainex-blue text-white text-sm font-semibold py-3 px-6 rounded-md flex items-center whitespace-nowrap transition-all shadow-[0_4px_14px_0_rgba(36,37,92,0.39)] hover:shadow-[0_6px_20px_rgba(36,37,92,0.23)] hover:-translate-y-[1px] overflow-hidden">
-                        <!-- Hiệu ứng dải sáng lướt qua (Shine effect) -->
-                        <div class="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg]"></div>
-                        <span class="relative flex items-center">
-                            LIÊN HỆ TƯ VẤN 
-                            <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                        </span>
-                    </a>
-                </div>
-
-                <!-- Mobile/Tablet menu button -->
-                <div class="flex items-center lg:hidden">
-                    <button id="mobile-menu-button" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-menu" class="text-ainex-blue hover:text-ainex-orange focus:outline-none p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-gray-100 active:bg-gray-100 transition-colors">
-                        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
-                </div>
-            </div>
+    <!-- Desktop Two-Tier Asymmetric Header (1024px+) -->
+    <div class="hidden lg:block bg-aanex-navy">
+      <div class="mx-auto flex max-w-[1240px] items-stretch">
+        <!-- Left Logo Block (chiếm chiều cao 2 tầng, cắt chéo bên phải) -->
+        <div class="logo-diagonal relative z-20 flex w-[250px] shrink-0 items-center justify-center bg-white pr-6 pl-4">
+          <a href="#top" class="inline-flex min-h-[44px] items-center py-2">
+            <img src="logo1.png" alt="AANEX Logo" class="h-11 w-auto object-contain transition-transform duration-300 hover:scale-105" />
+          </a>
         </div>
 
-        <!-- Mobile/Tablet Menu (Hidden by default) -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 absolute w-full shadow-2xl max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain mobile-menu-panel">
-            <div class="px-4 pt-3 pb-6 space-y-1.5">
-                <a href="#" class="flex items-center min-h-[44px] px-4 py-3 text-ainex-orange font-bold text-sm uppercase bg-orange-50 rounded-lg">Trang chủ</a>
-                <a href="#gioi-thieu" class="flex items-center min-h-[44px] px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 active:bg-gray-100 hover:text-ainex-blue rounded-lg transition-colors">Giới thiệu</a>
-                <a href="#giai-phap" class="flex items-center min-h-[44px] px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 active:bg-gray-100 hover:text-ainex-blue rounded-lg transition-colors">Giải pháp</a>
-                <a href="#giai-phap" class="flex items-center min-h-[44px] px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 active:bg-gray-100 hover:text-ainex-blue rounded-lg transition-colors">Sản phẩm</a>
-                <a href="#du-an" class="flex items-center min-h-[44px] px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 active:bg-gray-100 hover:text-ainex-blue rounded-lg transition-colors">Dự án</a>
-                <a href="#lien-he" class="flex items-center min-h-[44px] px-4 py-3 text-gray-700 font-semibold text-sm uppercase hover:bg-gray-50 active:bg-gray-100 hover:text-ainex-blue rounded-lg transition-colors">Liên hệ</a>
-                <div class="mt-4 pt-4 border-t border-gray-100">
-                    <a href="#lien-he" class="w-full min-h-[48px] text-center bg-ainex-blue active:bg-ainex-dark text-white font-semibold py-3.5 px-4 rounded-lg flex items-center justify-center shadow-md">
-                        LIÊN HỆ TƯ VẤN <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                    </a>
+        <!-- Right 2-Tier Area -->
+        <div class="flex min-w-0 flex-1 flex-col">
+          <!-- Top Utility Bar (thu gọn khi cuộn) -->
+          <div id="utility-bar" class="flex items-center justify-end gap-5 bg-aanex-muted px-6 py-2 text-xs text-slate-700 transition-all duration-300">
+            <form id="header-search-form" class="flex items-center overflow-hidden rounded-md border border-slate-300 bg-white">
+              <label for="header-search" class="sr-only">Tìm kiếm sản phẩm</label>
+              <input
+                id="header-search"
+                type="search"
+                placeholder="Tìm kiếm sản phẩm, giải pháp..."
+                class="h-8 w-56 px-3 text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Tìm kiếm"
+                class="inline-flex h-8 w-9 items-center justify-center bg-aanex-navy text-white transition-colors hover:bg-aanex-orange"
+              >
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+              </button>
+            </form>
+
+            <a href="tel:19006868" class="inline-flex items-center gap-1.5 font-bold text-aanex-navy transition-colors hover:text-aanex-orange">
+              <svg class="h-4 w-4 text-aanex-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>1900 6868</span>
+            </a>
+
+            <a href="#lien-he" class="inline-flex items-center gap-1.5 rounded-md bg-aanex-orange px-3 py-1 font-semibold text-white transition-colors hover:bg-aanex-orangeHover">
+              <span>Nhận báo giá</span>
+            </a>
+          </div>
+
+          <!-- Main Navigation Bar -->
+          <nav aria-label="Điều hướng chính" class="flex items-center justify-between bg-aanex-navy px-4 text-white">
+            <ul class="flex items-center divide-x divide-white/15">
+              <li>
+                <a href="#top" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider text-aanex-orange transition-colors hover:text-white">Trang chủ</a>
+              </li>
+              <li>
+                <a href="#gioi-thieu" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">Giới thiệu</a>
+              </li>
+              <li class="group relative">
+                <a href="#san-pham" class="inline-flex min-h-[48px] items-center gap-1 px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">
+                  <span>Sản phẩm</span>
+                  <svg class="h-3.5 w-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </a>
+                <div class="invisible absolute left-0 top-full z-40 w-72 translate-y-1 rounded-b-xl border border-slate-200 bg-white py-2 text-slate-800 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <a href="product.html?id=asd" class="block px-4 py-2.5 text-xs font-semibold hover:bg-aanex-muted hover:text-aanex-orange">Sản phẩm ASD (SecuriSmoke)</a>
+                  <a href="product.html?id=kho-lanh" class="block px-4 py-2.5 text-xs font-semibold hover:bg-aanex-muted hover:text-aanex-orange">Báo cháy kho lạnh (ASD 535/533/531)</a>
+                  <a href="product.html?id=dia-chi" class="block px-4 py-2.5 text-xs font-semibold hover:bg-aanex-muted hover:text-aanex-orange">Báo cháy địa chỉ Securiton</a>
+                  <a href="product.html?id=do-nhay-cao" class="block px-4 py-2.5 text-xs font-semibold hover:bg-aanex-muted hover:text-aanex-orange">Báo cháy độ nhạy cao (HSSD / HSHD)</a>
                 </div>
-            </div>
+              </li>
+              <li>
+                <a href="#thanh-tuu" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">Giải pháp</a>
+              </li>
+              <li>
+                <a href="#du-an" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">Dự án</a>
+              </li>
+              <li>
+                <a href="#ung-dung" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">Ứng dụng</a>
+              </li>
+              <li>
+                <a href="#lien-he" class="inline-flex min-h-[48px] items-center px-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-aanex-orange">Liên hệ</a>
+              </li>
+            </ul>
+          </nav>
         </div>
-    </header>
+      </div>
+    </div>
 
-    <main class="pt-20">
-        <!-- Hero Section -->
-        <section class="relative bg-ainex-light overflow-hidden min-h-[600px] flex items-center">
-            
-            <!-- Background Shapes (Desktop only) -->
-            <div class="hidden lg:block hero-bg-shape animate-fade-in">
-                <div class="orange-polygon"></div>
-                <div class="building-image"></div>
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" aria-label="Menu di động" class="hidden border-t border-slate-200 bg-white px-4 py-3 shadow-lg lg:hidden">
+      <div class="flex flex-col gap-1">
+        <a href="#top" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-bold text-aanex-orange hover:bg-aanex-muted">Trang chủ</a>
+        <a href="#gioi-thieu" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-aanex-muted">Giới thiệu về AANEX</a>
+        <a href="#san-pham" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-aanex-muted">Sản phẩm &amp; Báo cháy sớm</a>
+        <a href="#nang-luc" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-aanex-muted">Năng lực &amp; Tiêu chuẩn</a>
+        <a href="#du-an" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-aanex-muted">Dự án &amp; Thư viện ảnh</a>
+        <a href="#ung-dung" class="mobile-link inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-slate-700 hover:bg-aanex-muted">Ứng dụng tiêu biểu</a>
+        <a href="#lien-he" class="mobile-link mt-2 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-aanex-orange px-4 text-sm font-bold text-white">Liên hệ tư vấn 24/7</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ======================== 1. HERO BANNER CAROUSEL ======================== -->
+    <section aria-label="Trình chiếu dự án và giải pháp AANEX" class="relative overflow-hidden bg-aanex-dark">
+      <div id="hero-slider" class="relative h-[380px] sm:h-[460px] lg:h-[520px] w-full">
+        <!-- Slide 1 -->
+        <div class="hero-slide absolute inset-0 transition-opacity duration-700 opacity-100">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+            alt="Giải pháp kỹ thuật toàn diện AANEX cho tòa nhà hiện đại"
+            class="h-full w-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-aanex-dark/90 via-aanex-navy/70 to-transparent"></div>
+          <div class="absolute inset-0 mx-auto flex max-w-[1240px] items-center px-6 sm:px-10">
+            <div class="max-w-xl text-white">
+              <h1 class="tracking-[-0.02em] text-2xl font-bold leading-tight sm:text-4xl lg:text-[42px]">
+                GIẢI PHÁP KỸ THUẬT TOÀN DIỆN &amp; BỀN VỮNG
+              </h1>
+              <p class="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
+                AANEX cung cấp giải pháp PCCC báo cháy sớm, Cơ điện, An ninh và Năng lượng đạt chuẩn quốc tế TCVN, NFPA, IEC, EN 54-20.
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="#san-pham" class="inline-flex min-h-[44px] items-center rounded-lg bg-aanex-orange px-6 text-sm font-bold text-white transition-colors hover:bg-aanex-orangeHover">
+                  Xem sản phẩm chủ lực
+                </a>
+                <a href="#lien-he" class="inline-flex min-h-[44px] items-center rounded-lg border border-white/40 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20">
+                  Liên hệ kỹ sư 24/7
+                </a>
+              </div>
             </div>
-
-            <!-- Content Container -->
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-0 lg:pb-0 content-relative">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-                    
-                    <!-- Left: Text Content -->
-                    <div class="max-w-lg lg:max-w-xl z-10 glass-panel lg:bg-transparent lg:backdrop-blur-none p-6 sm:p-10 lg:p-0 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] lg:shadow-none opacity-0 animate-fade-in-up">
-                        <div class="inline-flex items-center gap-2 rounded-full bg-ainex-blue/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-ainex-blue mb-5">
-                            <span class="h-2 w-2 rounded-full bg-ainex-orange"></span>
-                            Chuẩn kỹ thuật quốc tế
-                        </div>
-                        <h1 class="text-[30px] sm:text-5xl lg:text-[54px] font-extrabold leading-[1.18] tracking-tight mb-5">
-                            <span class="block text-ainex-blue mb-2 drop-shadow-sm">GIẢI PHÁP KỸ THUẬT</span>
-                            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-ainex-orange to-red-500 drop-shadow-sm">TOÀN DIỆN &amp; BỀN VỮNG</span>
-                        </h1>
-                        <p class="text-gray-600 text-base sm:text-lg mb-7 leading-relaxed font-medium max-w-md">
-                            AINEX cung cấp các giải pháp và sản phẩm chất lượng cao trong lĩnh vực Cơ điện - PCCC - An ninh - Năng lượng, đáp ứng tiêu chuẩn quốc tế.
-                        </p>
-                        
-                        <!-- Action Buttons -->
-                        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-                            <a href="#giai-phap" class="group relative w-full sm:w-auto inline-flex justify-center min-h-[48px] bg-ainex-blue hover:bg-ainex-dark active:bg-ainex-dark text-white text-base font-semibold py-3.5 px-7 rounded-md items-center transition-all duration-300 shadow-[0_4px_14px_0_rgba(36,37,92,0.39)] hover:shadow-[0_8px_25px_rgba(36,37,92,0.35)] transform hover:-translate-y-0.5 overflow-hidden">
-                                <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10"></span>
-                                <span class="relative flex items-center">
-                                    KHÁM PHÁ GIẢI PHÁP 
-                                    <svg class="w-5 h-5 ml-2 relative transform group-hover:translate-x-1.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                                </span>
-                            </a>
-                            <a href="#du-an" class="w-full sm:w-auto inline-flex justify-center min-h-[48px] items-center rounded-md border border-gray-300 bg-white/90 px-6 py-3.5 text-base font-semibold text-ainex-blue hover:border-ainex-blue hover:bg-white active:bg-gray-50 transition-all">
-                                Dự án tiêu biểu
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <!-- Right: Image for Mobile/Tablet only -->
-                    <div class="lg:hidden w-full h-[260px] sm:h-[400px] relative rounded-3xl overflow-hidden shadow-2xl opacity-0 animate-fade-in-up delay-200">
-                        <div class="absolute inset-0 bg-gradient-to-tr from-ainex-blue/80 to-ainex-orange/50 mix-blend-multiply z-10"></div>
-                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop" alt="Tòa nhà văn phòng hiện đại" class="absolute inset-0 w-full h-full object-cover">
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Features Bar (Khối Xanh Navy) -->
-        <section class="bg-ainex-blue text-white relative z-20 shadow-2xl">
-            <!-- Dải chéo trang trí ở góc phải trên -->
-            <div class="absolute top-0 right-10 flex space-x-2 opacity-10 lg:opacity-20 hidden md:flex animate-pulse-slow">
-                <div class="w-4 h-12 bg-white transform -skew-x-12"></div>
-                <div class="w-4 h-12 bg-white transform -skew-x-12"></div>
-                <div class="w-4 h-12 bg-white transform -skew-x-12"></div>
-            </div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 relative z-10">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-2 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
-                    
-                    <!-- Feature 1 -->
-                    <div class="flex items-start lg:px-6 pt-6 sm:pt-0 group cursor-pointer p-4 rounded-xl hover:bg-white/5 transition-all duration-300 opacity-0 animate-fade-in-up delay-100">
-                        <div class="flex-shrink-0 mr-4 transform group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300">
-                            <!-- Icon Shield Check -->
-                            <svg class="w-12 h-12 text-white stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke="#F05A28" stroke-width="2" d="M9 12l2 2 4-4"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-extrabold uppercase tracking-wider mb-2 group-hover:text-ainex-orange transition-colors">Chất lượng quốc tế</h3>
-                            <p class="text-gray-300/80 text-sm leading-relaxed group-hover:text-white transition-colors">Sản phẩm chính hãng, đạt tiêu chuẩn toàn cầu.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 2 -->
-                    <div class="flex items-start lg:px-6 pt-6 sm:pt-0 group cursor-pointer p-4 rounded-xl hover:bg-white/5 transition-all duration-300 opacity-0 animate-fade-in-up delay-200">
-                        <div class="flex-shrink-0 mr-4 relative transform group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300">
-                            <!-- Icon Gear -->
-                            <svg class="w-12 h-12 text-white stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-ainex-orange"></div>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-extrabold uppercase tracking-wider mb-2 group-hover:text-ainex-orange transition-colors">Giải pháp toàn diện</h3>
-                            <p class="text-gray-300/80 text-sm leading-relaxed group-hover:text-white transition-colors">Tích hợp đồng bộ nhiều hệ thống, tối ưu vận hành.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 3 -->
-                    <div class="flex items-start lg:px-6 pt-6 sm:pt-0 group cursor-pointer p-4 rounded-xl hover:bg-white/5 transition-all duration-300 opacity-0 animate-fade-in-up delay-300">
-                        <div class="flex-shrink-0 mr-4 transform group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300">
-                            <!-- Icon Handshake -->
-                            <svg class="w-12 h-12 text-white stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke="#F05A28" stroke-width="1.5" d="M15 12.5a2.5 2.5 0 01-5 0v-5a2.5 2.5 0 115 0v5z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-extrabold uppercase tracking-wider mb-2 group-hover:text-ainex-orange transition-colors">Đối tác tin cậy</h3>
-                            <p class="text-gray-300/80 text-sm leading-relaxed group-hover:text-white transition-colors">Đồng hành cùng khách hàng trong mọi dự án.</p>
-                        </div>
-                    </div>
-
-                    <!-- Feature 4 -->
-                    <div class="flex items-start lg:px-6 pt-6 sm:pt-0 group cursor-pointer p-4 rounded-xl hover:bg-white/5 transition-all duration-300 opacity-0 animate-fade-in-up delay-400">
-                        <div class="flex-shrink-0 mr-4 relative transform group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300">
-                            <!-- Icon Headset -->
-                            <svg class="w-12 h-12 text-white stroke-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            </svg>
-                            <svg class="absolute bottom-1 right-0 w-5 h-5 text-ainex-orange stroke-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-extrabold uppercase tracking-wider mb-2 group-hover:text-ainex-orange transition-colors">Hỗ trợ chuyên nghiệp</h3>
-                            <p class="text-gray-300/80 text-sm leading-relaxed group-hover:text-white transition-colors">Tư vấn tận tâm, hỗ trợ kỹ thuật 24/7.</p>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Solutions Section -->
-        <section id="giai-phap" class="py-20 lg:py-24 bg-gray-50/50 scroll-mt-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                
-                <!-- Section Title -->
-                <div class="text-center mb-16 relative opacity-0 animate-fade-in-up">
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-ainex-blue uppercase tracking-wide">Giải pháp của chúng tôi</h2>
-                    <div class="mt-5 flex justify-center">
-                        <div class="w-20 h-1.5 bg-gradient-to-r from-ainex-orange to-red-400 rounded-full"></div>
-                    </div>
-                </div>
-
-                <!-- Solutions Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    
-                    <!-- Solution 1: PCCC -->
-                    <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] transition-all duration-500 border border-gray-100 flex flex-col h-full cursor-pointer relative overflow-hidden transform hover:-translate-y-2 opacity-0 animate-fade-in-up delay-100">
-                        <!-- Top Border Highlight -->
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-ainex-orange to-red-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-                        <!-- Background Glow on Hover -->
-                        <div class="absolute inset-0 bg-gradient-to-b from-gray-50 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-                        
-                        <div class="relative z-10 flex flex-col h-full">
-                            <div class="mb-8 h-16 flex items-center">
-                                <div class="w-16 h-16 rounded-xl bg-blue-50/50 flex items-center justify-center group-hover:bg-orange-50 group-hover:rotate-6 transition-all duration-500">
-                                    <svg class="w-9 h-9 text-ainex-blue stroke-1 group-hover:text-ainex-orange transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke="#F05A28" stroke-width="1.5" d="M12 8v4m0 4h.01"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                            <h3 class="text-lg font-extrabold text-gray-900 mb-4 uppercase tracking-wide group-hover:text-ainex-blue transition-colors duration-300">Hệ thống PCCC</h3>
-                            <p class="text-gray-500 text-sm flex-grow leading-relaxed mb-8 group-hover:text-gray-600 transition-colors duration-300">Giải pháp báo cháy, chữa cháy hiện đại, an toàn và tối ưu hiệu quả bảo vệ tài sản.</p>
-                            
-                            <!-- Arrow bottom -->
-                            <div class="mt-auto flex items-center text-ainex-blue group-hover:text-ainex-orange font-bold text-sm transition-colors duration-300">
-                                Tìm hiểu thêm
-                                <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-3 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Solution 2: An ninh -->
-                    <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] transition-all duration-500 border border-gray-100 flex flex-col h-full cursor-pointer relative overflow-hidden transform hover:-translate-y-2 opacity-0 animate-fade-in-up delay-200">
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-ainex-orange to-red-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-                        <div class="absolute inset-0 bg-gradient-to-b from-gray-50 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-                        
-                        <div class="relative z-10 flex flex-col h-full">
-                            <div class="mb-8 h-16 flex items-center">
-                                <div class="w-16 h-16 rounded-xl bg-blue-50/50 flex items-center justify-center group-hover:bg-orange-50 group-hover:rotate-6 transition-all duration-500">
-                                    <svg class="w-9 h-9 text-ainex-blue stroke-1 group-hover:text-ainex-orange transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 118 0m-4 8v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2z"></path>
-                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke-width="1" stroke-dasharray="4 2" class="opacity-40"></rect>
-                                    </svg>
-                                </div>
-                            </div>
-                            <h3 class="text-lg font-extrabold text-gray-900 mb-4 uppercase tracking-wide group-hover:text-ainex-blue transition-colors duration-300">Kiểm soát an ninh</h3>
-                            <p class="text-gray-500 text-sm flex-grow leading-relaxed mb-8 group-hover:text-gray-600 transition-colors duration-300">Giải pháp kiểm soát ra vào, camera giám sát thông minh và quản lý an ninh tập trung.</p>
-                            
-                            <div class="mt-auto flex items-center text-ainex-blue group-hover:text-ainex-orange font-bold text-sm transition-colors duration-300">
-                                Tìm hiểu thêm
-                                <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-3 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Solution 3: Điện & Năng lượng -->
-                    <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] transition-all duration-500 border border-gray-100 flex flex-col h-full cursor-pointer relative overflow-hidden transform hover:-translate-y-2 opacity-0 animate-fade-in-up delay-300">
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-ainex-orange to-red-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-                        <div class="absolute inset-0 bg-gradient-to-b from-gray-50 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-                        
-                        <div class="relative z-10 flex flex-col h-full">
-                            <div class="mb-8 h-16 flex items-center">
-                                <div class="w-16 h-16 rounded-xl bg-blue-50/50 flex items-center justify-center group-hover:bg-orange-50 group-hover:-rotate-6 transition-all duration-500">
-                                    <svg class="w-9 h-9 text-ainex-blue stroke-1 group-hover:text-ainex-orange transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                            <h3 class="text-lg font-extrabold text-gray-900 mb-4 uppercase tracking-wide group-hover:text-ainex-blue transition-colors duration-300">Hệ thống điện</h3>
-                            <p class="text-gray-500 text-sm flex-grow leading-relaxed mb-8 group-hover:text-gray-600 transition-colors duration-300">Giải pháp điện công nghiệp, hệ thống busway và quản lý năng lượng tối ưu.</p>
-                            
-                            <div class="mt-auto flex items-center text-ainex-blue group-hover:text-ainex-orange font-bold text-sm transition-colors duration-300">
-                                Tìm hiểu thêm
-                                <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-3 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Solution 4: Cơ điện lạnh -->
-                    <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] transition-all duration-500 border border-gray-100 flex flex-col h-full cursor-pointer relative overflow-hidden transform hover:-translate-y-2 opacity-0 animate-fade-in-up delay-400">
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-ainex-orange to-red-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
-                        <div class="absolute inset-0 bg-gradient-to-b from-gray-50 to-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-                        
-                        <div class="relative z-10 flex flex-col h-full">
-                            <div class="mb-8 h-16 flex items-center">
-                                <div class="w-16 h-16 rounded-xl bg-blue-50/50 flex items-center justify-center group-hover:bg-orange-50 group-hover:-rotate-6 transition-all duration-500">
-                                    <svg class="w-9 h-9 text-ainex-blue stroke-1 group-hover:text-ainex-orange transition-colors duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-3 3m3-3l3 3M12 21l-3-3m3 3l3-3M3 12h18M3 12l3-3m-3 3l3 3m15-3l-3-3m3 3l-3 3M7.5 7.5l9 9m-9 0l9-9"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                            <h3 class="text-lg font-extrabold text-gray-900 mb-4 uppercase tracking-wide group-hover:text-ainex-blue transition-colors duration-300">Cơ điện lạnh</h3>
-                            <p class="text-gray-500 text-sm flex-grow leading-relaxed mb-8 group-hover:text-gray-600 transition-colors duration-300">Giải pháp kho lạnh công nghiệp và hệ thống điều hòa không khí hiệu suất cao.</p>
-                            
-                            <div class="mt-auto flex items-center text-ainex-blue group-hover:text-ainex-orange font-bold text-sm transition-colors duration-300">
-                                Tìm hiểu thêm
-                                <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-3 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- About & Trust Metrics Section -->
-        <section id="gioi-thieu" class="py-20 lg:py-24 bg-white scroll-mt-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                    <div class="lg:col-span-6">
-                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-ainex-orange mb-3">Về chúng tôi</span>
-                        <h2 class="text-3xl md:text-4xl font-extrabold text-ainex-blue leading-tight mb-6">
-                            Kiến tạo hạ tầng kỹ thuật an toàn, tối ưu &amp; bền vững
-                        </h2>
-                        <p class="text-gray-600 text-base leading-relaxed mb-6">
-                            Với đội ngũ kỹ sư giàu kinh nghiệm và hệ thống đối tác thiết bị hàng đầu thế giới, AINEX đồng hành cùng doanh nghiệp từ khâu tư vấn thiết kế, cung cấp thiết bị đến thi công, tích hợp và bảo trì dài hạn.
-                        </p>
-                        <ul class="space-y-3 text-sm font-medium text-gray-700 mb-8">
-                            <li class="flex items-center gap-3">
-                                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ainex-orange/15 text-ainex-orange font-bold">✓</span>
-                                Tuân thủ nghiêm ngặt tiêu chuẩn TCVN, NFPA, IEC và ISO
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ainex-orange/15 text-ainex-orange font-bold">✓</span>
-                                Giải pháp đồng bộ giúp giảm 20-30% chi phí vận hành năng lượng
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-ainex-orange/15 text-ainex-orange font-bold">✓</span>
-                                Cam kết bảo hành chính hãng và ứng cứu kỹ thuật 24/7
-                            </li>
-                        </ul>
-                        <a href="#lien-he" class="inline-flex min-h-[44px] items-center rounded-md bg-ainex-blue px-6 py-3 text-sm font-semibold text-white hover:bg-ainex-dark transition-colors shadow-sm">
-                            Nhận hồ sơ năng lực
-                        </a>
-                    </div>
-
-                    <div class="lg:col-span-6 grid grid-cols-2 gap-5">
-                        <div class="rounded-2xl border border-gray-100 bg-ainex-light p-6 sm:p-8">
-                            <div class="text-3xl sm:text-4xl font-extrabold text-ainex-blue">10+</div>
-                            <div class="mt-2 text-sm font-bold text-gray-900">Năm kinh nghiệm</div>
-                            <p class="mt-1 text-xs text-gray-500">Triển khai hạ tầng cơ điện &amp; an ninh công nghiệp.</p>
-                        </div>
-                        <div class="rounded-2xl border border-gray-100 bg-ainex-light p-6 sm:p-8">
-                            <div class="text-3xl sm:text-4xl font-extrabold text-ainex-orange">150+</div>
-                            <div class="mt-2 text-sm font-bold text-gray-900">Dự án hoàn thành</div>
-                            <p class="mt-1 text-xs text-gray-500">Nhà máy, cao ốc văn phòng &amp; trung tâm thương mại.</p>
-                        </div>
-                        <div class="rounded-2xl border border-gray-100 bg-ainex-light p-6 sm:p-8">
-                            <div class="text-3xl sm:text-4xl font-extrabold text-ainex-orange">98%</div>
-                            <div class="mt-2 text-sm font-bold text-gray-900">Khách hàng hài lòng</div>
-                            <p class="mt-1 text-xs text-gray-500">Tỷ lệ khách hàng tiếp tục gia hạn bảo trì định kỳ.</p>
-                        </div>
-                        <div class="rounded-2xl border border-gray-100 bg-ainex-light p-6 sm:p-8">
-                            <div class="text-3xl sm:text-4xl font-extrabold text-ainex-blue">24/7</div>
-                            <div class="mt-2 text-sm font-bold text-gray-900">Hỗ trợ kỹ thuật</div>
-                            <p class="mt-1 text-xs text-gray-500">Đội ngũ kỹ sư sẵn sàng xử lý sự cố mọi thời điểm.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Featured Projects Section -->
-        <section id="du-an" class="py-20 lg:py-24 bg-ainex-light scroll-mt-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-                    <div>
-                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-ainex-orange mb-2">Năng lực triển khai</span>
-                        <h2 class="text-3xl md:text-4xl font-extrabold text-ainex-blue uppercase tracking-wide">Dự án tiêu biểu</h2>
-                    </div>
-                    <a href="#lien-he" class="inline-flex min-h-[44px] items-center text-sm font-bold text-ainex-blue hover:text-ainex-orange transition-colors">
-                        Tư vấn dự án của bạn →
-                    </a>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <article class="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-                        <div class="h-52 overflow-hidden relative bg-ainex-blue">
-                            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=900&auto=format&fit=crop" alt="Hệ thống cơ điện và PCCC nhà máy công nghiệp" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-4 left-4 rounded-full bg-ainex-blue/90 px-3 py-1 text-xs font-semibold text-white">PCCC &amp; Cơ điện</span>
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow">
-                            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-ainex-blue transition-colors">Nhà máy Sản xuất Công nghệ cao</h3>
-                            <p class="text-sm text-gray-600 leading-relaxed flex-grow">Thiết kế &amp; thi công trọn gói hệ thống báo cháy địa chỉ, chữa cháy tự động và tủ điện phân phối tổng.</p>
-                        </div>
-                    </article>
-
-                    <article class="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-                        <div class="h-52 overflow-hidden relative bg-ainex-blue">
-                            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=900&auto=format&fit=crop" alt="Hệ thống kiểm soát an ninh tòa nhà văn phòng hạng A" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-4 left-4 rounded-full bg-ainex-orange/95 px-3 py-1 text-xs font-semibold text-white">An ninh thông minh</span>
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow">
-                            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-ainex-blue transition-colors">Tổ hợp Văn phòng Hạng A</h3>
-                            <p class="text-sm text-gray-600 leading-relaxed flex-grow">Triển khai hệ thống kiểm soát ra vào sinh trắc học, camera AI và trung tâm giám sát an ninh tập trung.</p>
-                        </div>
-                    </article>
-
-                    <article class="group bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-                        <div class="h-52 overflow-hidden relative bg-ainex-blue">
-                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=900&auto=format&fit=crop" alt="Hệ thống làm mát và quản lý năng lượng trung tâm dữ liệu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-4 left-4 rounded-full bg-ainex-blue/90 px-3 py-1 text-xs font-semibold text-white">Năng lượng &amp; HVAC</span>
-                        </div>
-                        <div class="p-6 flex flex-col flex-grow">
-                            <h3 class="text-lg font-bold text-gray-900 mb-2 group-hover:text-ainex-blue transition-colors">Trung tâm Dữ liệu &amp; Kho lạnh</h3>
-                            <p class="text-sm text-gray-600 leading-relaxed flex-grow">Giải pháp điều hòa chính xác, busway công suất lớn và hệ thống giám sát tiêu thụ điện theo thời gian thực.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact CTA & Consultation Section -->
-        <section id="lien-he" class="py-20 lg:py-24 bg-white scroll-mt-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="rounded-3xl bg-ainex-blue overflow-hidden shadow-2xl grid grid-cols-1 lg:grid-cols-12">
-                    <div class="lg:col-span-5 p-6 sm:p-12 text-white flex flex-col justify-between bg-gradient-to-br from-ainex-blue to-ainex-dark">
-                        <div>
-                            <span class="inline-block text-xs font-bold uppercase tracking-widest text-ainex-orange mb-3">Liên hệ tư vấn</span>
-                            <h2 class="text-3xl font-extrabold leading-tight mb-4">Sẵn sàng đồng hành cùng dự án của bạn</h2>
-                            <p class="text-gray-300 text-sm leading-relaxed mb-8">
-                                Để lại thông tin yêu cầu, đội ngũ kỹ sư AINEX sẽ liên hệ khảo sát và đề xuất giải pháp tối ưu trong vòng 24 giờ.
-                            </p>
-                        </div>
-                        <div class="space-y-4 text-sm">
-                            <div class="flex items-center gap-3">
-                                <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-ainex-orange font-bold">☎</span>
-                                <div>
-                                    <div class="text-xs text-gray-400">Hotline kỹ thuật</div>
-                                    <div class="font-semibold">1900 6868 (24/7)</div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-ainex-orange font-bold">✉</span>
-                                <div>
-                                    <div class="text-xs text-gray-400">Email</div>
-                                    <div class="font-semibold">contact@ainex.vn</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-7 p-6 sm:p-12 bg-white">
-                        <form id="contact-form" class="space-y-5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                <div>
-                                    <label for="fullname" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Họ và tên</label>
-                                    <input id="fullname" type="text" required placeholder="Nguyễn Văn A" class="w-full min-h-[44px] rounded-lg border border-gray-300 px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20">
-                                </div>
-                                <div>
-                                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Số điện thoại / Email</label>
-                                    <input id="phone" type="text" required placeholder="0901 234 567" class="w-full min-h-[44px] rounded-lg border border-gray-300 px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20">
-                                </div>
-                            </div>
-                            <div>
-                                <label for="service" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Giải pháp quan tâm</label>
-                                <select id="service" class="w-full min-h-[44px] rounded-lg border border-gray-300 px-4 py-2.5 text-base sm:text-sm text-gray-900 bg-white focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20">
-                                    <option>Hệ thống PCCC</option>
-                                    <option>Kiểm soát an ninh</option>
-                                    <option>Hệ thống điện &amp; Năng lượng</option>
-                                    <option>Cơ điện lạnh (HVAC)</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-2">Nội dung yêu cầu</label>
-                                <textarea id="message" rows="3" placeholder="Mô tả ngắn quy mô hoặc nhu cầu dự án của bạn..." class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-base sm:text-sm text-gray-900 focus:border-ainex-blue focus:outline-none focus:ring-2 focus:ring-ainex-blue/20"></textarea>
-                            </div>
-                            <div class="flex flex-wrap items-center justify-between gap-4">
-                                <button type="submit" class="w-full sm:w-auto inline-flex min-h-[48px] items-center justify-center rounded-md bg-ainex-orange px-7 py-3 text-sm font-bold text-white hover:bg-orange-600 active:bg-orange-700 transition-colors shadow-md">
-                                    Gửi yêu cầu tư vấn
-                                </button>
-                                <span id="form-feedback" class="hidden text-sm font-semibold text-green-700">✓ Đã ghi nhận yêu cầu! Kỹ sư AINEX sẽ liên hệ sớm.</span>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-    
-    <!-- Corporate Footer -->
-    <footer class="bg-ainex-light border-t border-gray-200 pt-12 pb-[calc(3rem+env(safe-area-inset-bottom))]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-200">
-                <div>
-                    <img src="logo1.png" alt="AINEX Logo" class="h-9 w-auto object-contain mb-4">
-                    <p class="text-sm text-gray-600 max-w-xs leading-relaxed">
-                        Giải pháp kỹ thuật toàn diện &amp; bền vững trong lĩnh vực Cơ điện, PCCC, An ninh và Năng lượng.
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-ainex-blue mb-3">Điều hướng</h3>
-                    <div class="flex flex-col space-y-1">
-                        <a href="#gioi-thieu" class="inline-flex items-center min-h-[44px] text-sm text-gray-600 hover:text-ainex-orange transition-colors">Giới thiệu</a>
-                        <a href="#giai-phap" class="inline-flex items-center min-h-[44px] text-sm text-gray-600 hover:text-ainex-orange transition-colors">Giải pháp</a>
-                        <a href="#du-an" class="inline-flex items-center min-h-[44px] text-sm text-gray-600 hover:text-ainex-orange transition-colors">Dự án tiêu biểu</a>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xs font-bold uppercase tracking-wider text-ainex-blue mb-3">Pháp lý</h3>
-                    <div class="flex flex-col space-y-1">
-                        <a href="#lien-he" class="inline-flex items-center min-h-[44px] text-sm text-gray-600 hover:text-ainex-orange transition-colors">Liên hệ tư vấn</a>
-                        <a href="#" class="inline-flex items-center min-h-[44px] text-sm text-gray-600 hover:text-ainex-orange transition-colors">Chính sách bảo mật</a>
-                        <a href="#" class="inline-flex items-center min-h-[44px] text-sm text-gray-600 hover:text-ainex-orange transition-colors">Điều khoản dịch vụ</a>
-                    </div>
-                </div>
-            </div>
-            <div class="pt-6 text-center md:text-left text-sm text-gray-500">
-                &copy; 2026 AINEX. Tất cả các quyền được bảo lưu.
-            </div>
+          </div>
         </div>
-    </footer>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const btn = document.getElementById('mobile-menu-button');
-            const menu = document.getElementById('mobile-menu');
+        <!-- Slide 2 -->
+        <div class="hero-slide pointer-events-none absolute inset-0 transition-opacity duration-700 opacity-0">
+          <img
+            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1600&auto=format&fit=crop"
+            alt="Hệ thống báo cháy sớm ASD cho trung tâm dữ liệu và kho lạnh"
+            class="h-full w-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-aanex-dark/90 via-aanex-navy/70 to-transparent"></div>
+          <div class="absolute inset-0 mx-auto flex max-w-[1240px] items-center px-6 sm:px-10">
+            <div class="max-w-xl text-white">
+              <h2 class="tracking-[-0.02em] text-2xl font-bold leading-tight sm:text-4xl lg:text-[42px]">
+                BÁO CHÁY SỚM SECURISMOKE ASD CHO KHO LẠNH &amp; DATA CENTER
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
+                Vận hành bền bỉ từ -30°C đến +60°C, phát hiện khói âm ỉ từ giai đoạn sơ khai, bảo vệ liên tục tài sản giá trị cao.
+              </p>
+              <div class="mt-6">
+                <a href="#prod-kho-lanh" class="inline-flex min-h-[44px] items-center rounded-lg bg-aanex-orange px-6 text-sm font-bold text-white transition-colors hover:bg-aanex-orangeHover">
+                  Tìm hiểu giải pháp kho lạnh
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-            function closeMobileMenu() {
-                menu.classList.add('hidden');
-                menu.classList.remove('animate-fade-in-up');
-                btn.setAttribute('aria-expanded', 'false');
-            }
+        <!-- Slide 3 -->
+        <div class="hero-slide pointer-events-none absolute inset-0 transition-opacity duration-700 opacity-0">
+          <img
+            src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=1600&auto=format&fit=crop"
+            alt="Thi công hệ thống báo cháy địa chỉ và cơ điện nhà máy công nghệ cao"
+            class="h-full w-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-aanex-dark/90 via-aanex-navy/70 to-transparent"></div>
+          <div class="absolute inset-0 mx-auto flex max-w-[1240px] items-center px-6 sm:px-10">
+            <div class="max-w-xl text-white">
+              <h2 class="tracking-[-0.02em] text-2xl font-bold leading-tight sm:text-4xl lg:text-[42px]">
+                HỆ THỐNG BÁO CHÁY ĐỊA CHỈ &amp; ĐỘ NHẠY CAO CHUẨN CHÂU ÂU
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-slate-200 sm:text-base">
+                Giám sát chính xác từng điểm thiết bị, tích hợp đồng bộ hạ tầng cơ điện – an ninh – quản lý tòa nhà BMS.
+              </p>
+              <div class="mt-6">
+                <a href="#prod-dia-chi" class="inline-flex min-h-[44px] items-center rounded-lg bg-aanex-orange px-6 text-sm font-bold text-white transition-colors hover:bg-aanex-orangeHover">
+                  Khám phá báo cháy địa chỉ
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-            // Xử lý ẩn/hiện menu trên mobile với hiệu ứng fade
-            btn.addEventListener('click', () => {
-                if (menu.classList.contains('hidden')) {
-                    menu.classList.remove('hidden');
-                    menu.classList.add('animate-fade-in-up');
-                    btn.setAttribute('aria-expanded', 'true');
-                } else {
-                    closeMobileMenu();
-                }
-            });
+        <!-- Prev / Next Buttons -->
+        <button
+          id="hero-prev"
+          type="button"
+          aria-label="Slide trước"
+          class="absolute left-3 top-1/2 z-20 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-aanex-dark/50 text-white transition-colors hover:bg-aanex-orange hover:border-aanex-orange"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <button
+          id="hero-next"
+          type="button"
+          aria-label="Slide tiếp theo"
+          class="absolute right-3 top-1/2 z-20 inline-flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center rounded-full border border-white/50 bg-aanex-dark/50 text-white transition-colors hover:bg-aanex-orange hover:border-aanex-orange"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
 
-            // Đóng menu khi chọn một mục trong menu
-            menu.querySelectorAll('a').forEach((link) => {
-                link.addEventListener('click', closeMobileMenu);
-            });
+        <!-- Pagination Dots -->
+        <div class="absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1">
+          <button type="button" data-slide="0" aria-label="Chuyển tới slide 1" class="hero-dot inline-flex min-h-[44px] min-w-[44px] items-center justify-center">
+            <span class="dot-pill h-2.5 w-6 rounded-full bg-aanex-orange transition-all"></span>
+          </button>
+          <button type="button" data-slide="1" aria-label="Chuyển tới slide 2" class="hero-dot inline-flex min-h-[44px] min-w-[44px] items-center justify-center">
+            <span class="dot-pill h-2.5 w-2.5 rounded-full bg-white/60 transition-all"></span>
+          </button>
+          <button type="button" data-slide="2" aria-label="Chuyển tới slide 3" class="hero-dot inline-flex min-h-[44px] min-w-[44px] items-center justify-center">
+            <span class="dot-pill h-2.5 w-2.5 rounded-full bg-white/60 transition-all"></span>
+          </button>
+        </div>
+      </div>
+    </section>
 
-            // Đóng menu khi click ra ngoài
-            document.addEventListener('click', (event) => {
-                if (!btn.contains(event.target) && !menu.contains(event.target)) {
-                    closeMobileMenu();
-                }
-            });
+    <!-- ======================== 2. GIỚI THIỆU VỀ CHÚNG TÔI (65% / 35%) ======================== -->
+    <section id="gioi-thieu" class="bg-aanex-light py-14 sm:py-16 scroll-mt-20">
+      <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <!-- Left Copy (~65%) -->
+          <div class="lg:col-span-7">
+            <h2 class="tracking-[-0.02em] text-2xl font-bold uppercase tracking-tight text-aanex-navy sm:text-3xl">
+              GIỚI THIỆU VỀ AANEX
+            </h2>
+            <div class="mt-2.5 flex items-center gap-1">
+              <span class="h-1 w-16 rounded-full bg-aanex-orange"></span>
+              <span class="h-1 w-6 rounded-full bg-aanex-navy"></span>
+            </div>
 
-            // Xử lý form tư vấn
-            const contactForm = document.getElementById('contact-form');
-            const feedback = document.getElementById('form-feedback');
-            if (contactForm && feedback) {
-                contactForm.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    feedback.classList.remove('hidden');
-                    contactForm.reset();
-                });
-            }
-        });
-    </script>
+            <div class="mt-6 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+              <p>
+                <strong>AANEX</strong> là đơn vị cung cấp giải pháp kỹ thuật toàn diện và thiết bị chất lượng cao trong lĩnh vực <strong>Phòng cháy chữa cháy (PCCC) – Cơ điện – An ninh – Năng lượng</strong>, đáp ứng nghiêm ngặt các tiêu chuẩn quốc tế.
+              </p>
+              <p>
+                Với đội ngũ kỹ sư giàu kinh nghiệm cùng hệ thống đối tác thiết bị hàng đầu thế giới như <strong>Securiton (Thụy Sĩ)</strong>, AANEX đồng hành cùng doanh nghiệp xuyên suốt từ tư vấn thiết kế, cung cấp thiết bị chính hãng đến thi công, tích hợp và bảo trì dài hạn.
+              </p>
+              <p>
+                Các giải pháp đồng bộ của chúng tôi giúp công trình vận hành an toàn tuyệt đối và tiết kiệm <strong>20–30%</strong> chi phí năng lượng.
+              </p>
+              <p class="font-bold text-aanex-navy">
+                Phát hiện sớm – Vận hành bền vững – Đồng hành dài lâu.
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-col items-start gap-2">
+              <a href="#nang-luc" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold uppercase tracking-wide text-aanex-navy transition-colors hover:text-aanex-orange">
+                <svg class="h-4 w-4 text-aanex-orange" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+                <span>Tìm hiểu năng lực AANEX</span>
+              </a>
+              <a href="#san-pham" class="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold uppercase tracking-wide text-aanex-navy transition-colors hover:text-aanex-orange">
+                <svg class="h-4 w-4 text-aanex-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                <span>Khám phá giải pháp báo cháy sớm</span>
+                <span class="rounded bg-aanex-orange px-1.5 py-0.5 text-[10px] font-extrabold text-white">HOT</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual (~35%) -->
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-2xl border border-aanex-border bg-white p-2 shadow-md">
+              <img
+                src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=900&auto=format&fit=crop"
+                alt="Hạ tầng kỹ thuật và không gian làm việc tiêu chuẩn của AANEX"
+                class="h-64 w-full rounded-xl object-cover sm:h-80"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 3. NĂNG LỰC & TIÊU CHUẨN (4 TRỤ CỘT + 2 THẺ) ======================== -->
+    <section id="nang-luc" class="bg-white py-14 sm:py-16 scroll-mt-20">
+      <div class="mx-auto max-w-[1240px] px-4 text-center sm:px-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-aanex-orange">Năng lực kỹ thuật</p>
+        <h2 class="mt-2 tracking-[-0.02em] text-2xl font-bold uppercase text-aanex-navy sm:text-3xl">
+          TIÊU CHUẨN QUỐC TẾ &amp; CAM KẾT CHẤT LƯỢNG
+        </h2>
+        <p class="mx-auto mt-2 max-w-2xl text-sm text-aanex-gray">
+          Công nghệ tiên tiến – Hồ sơ kỹ thuật minh bạch – Đồng hành trọn đời dự án
+        </p>
+
+        <!-- 4 Trust Pillars -->
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-aanex-border bg-aanex-light p-6 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-aanex-navy/10 text-aanex-navy">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-sm font-extrabold uppercase tracking-wide text-aanex-navy">Chuẩn TCVN &amp; NFPA</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-aanex-gray">Tuân thủ chặt chẽ TCVN, NFPA 72, IEC và ISO trong từng hạng mục.</p>
+          </div>
+
+          <div class="rounded-xl border border-aanex-border bg-aanex-light p-6 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-aanex-navy/10 text-aanex-navy">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3v18M3 12h18" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-sm font-extrabold uppercase tracking-wide text-aanex-navy">Thiết bị chính hãng</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-aanex-gray">Nhập khẩu đồng bộ từ Securiton (Thụy Sĩ / Đức) với chứng nhận CO/CQ.</p>
+          </div>
+
+          <div class="rounded-xl border border-aanex-border bg-aanex-light p-6 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-aanex-navy/10 text-aanex-navy">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-sm font-extrabold uppercase tracking-wide text-aanex-navy">Tiêu chuẩn EN 54-20</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-aanex-gray">Đạt cấp độ nhạy Class A, B, C cho phát hiện khói sớm và siêu nhạy.</p>
+          </div>
+
+          <div class="rounded-xl border border-aanex-border bg-aanex-light p-6 text-center">
+            <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-aanex-navy/10 text-aanex-navy">
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-sm font-extrabold uppercase tracking-wide text-aanex-navy">Ứng cứu kỹ thuật 24/7</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-aanex-gray">Đội ngũ kỹ sư AANEX trực sẵn sàng hỗ trợ và bảo trì định kỳ.</p>
+          </div>
+        </div>
+
+        <!-- 2 Highlight Capability Cards -->
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl border-2 border-aanex-navy/20 bg-white p-6 text-left shadow-sm">
+            <div class="flex items-center justify-between gap-2 border-b border-aanex-border pb-3">
+              <h3 class="text-base font-extrabold uppercase text-aanex-navy">HỒ SƠ NĂNG LỰC PCCC &amp; BÁO CHÁY SỚM</h3>
+              <span class="rounded bg-aanex-navy px-2.5 py-1 text-xs font-bold text-white">EN 54-20 / NFPA 72</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-aanex-gray">
+              Thiết kế mạng ống hút khí bằng phần mềm <strong>ASD PipeFlow</strong>, nghiệm thu lưu lượng khí và tích hợp trực tiếp tủ trung tâm địa chỉ SecuriFire hoặc hệ quản lý tòa nhà BMS qua Modbus TCP.
+            </p>
+            <a href="#lien-he" class="mt-4 inline-flex min-h-[44px] items-center text-sm font-bold text-aanex-orange hover:underline">
+              Yêu cầu hồ sơ năng lực AANEX →
+            </a>
+          </div>
+
+          <div class="rounded-2xl border-2 border-aanex-navy/20 bg-white p-6 text-left shadow-sm">
+            <div class="flex items-center justify-between gap-2 border-b border-aanex-border pb-3">
+              <h3 class="text-base font-extrabold uppercase text-aanex-navy">TÍCH HỢP CƠ ĐIỆN – AN NINH – NĂNG LƯỢNG</h3>
+              <span class="rounded bg-aanex-orange px-2.5 py-1 text-xs font-bold text-white">ISO / IEC</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-aanex-gray">
+              Triển khai đồng bộ hệ thống điện công nghiệp, busway, điều hòa chính xác cho kho lạnh &amp; trung tâm dữ liệu, kết hợp kiểm soát ra vào sinh trắc học và camera AI tập trung.
+            </p>
+            <a href="#du-an" class="mt-4 inline-flex min-h-[44px] items-center text-sm font-bold text-aanex-navy hover:text-aanex-orange">
+              Xem các công trình đã hoàn thành →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 4. DỰ ÁN TIÊU BIỂU & THƯ VIỆN ẢNH (50% / 50%) ======================== -->
+    <section id="du-an" class="border-t border-aanex-border bg-white py-14 sm:py-16 scroll-mt-20">
+      <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div class="grid gap-10 lg:grid-cols-2">
+          <!-- Left: Dự án & Tin tức -->
+          <div>
+            <div class="flex items-center justify-between border-b border-aanex-border pb-3">
+              <div>
+                <h2 class="tracking-[-0.02em] text-xl font-bold uppercase text-aanex-navy sm:text-2xl">DỰ ÁN TIÊU BIỂU</h2>
+                <div class="mt-1.5 flex items-center gap-1">
+                  <span class="h-1 w-12 rounded-full bg-aanex-orange"></span>
+                  <span class="h-1 w-4 rounded-full bg-aanex-navy"></span>
+                </div>
+              </div>
+              <a href="#lien-he" class="inline-flex min-h-[44px] items-center text-xs font-bold text-aanex-orange hover:underline">
+                Tư vấn dự án »
+              </a>
+            </div>
+
+            <div class="mt-6 space-y-4">
+              <article class="flex gap-4 rounded-xl border border-aanex-border bg-aanex-light p-3.5 transition-shadow hover:shadow-md">
+                <img
+                  src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=400&auto=format&fit=crop"
+                  alt="Hệ thống PCCC và cơ điện nhà máy sản xuất công nghệ cao"
+                  class="h-24 w-28 shrink-0 rounded-lg object-cover"
+                />
+                <div class="min-w-0">
+                  <span class="inline-block rounded bg-aanex-navy px-2 py-0.5 text-[11px] font-semibold text-white">PCCC &amp; Cơ điện</span>
+                  <h3 class="mt-1.5 text-sm font-bold text-slate-900">Nhà máy Sản xuất Công nghệ cao</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-aanex-gray">
+                    Thiết kế &amp; thi công trọn gói hệ thống báo cháy địa chỉ, chữa cháy tự động và tủ điện phân phối tổng.
+                  </p>
+                </div>
+              </article>
+
+              <article class="flex gap-4 rounded-xl border border-aanex-border bg-aanex-light p-3.5 transition-shadow hover:shadow-md">
+                <img
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=400&auto=format&fit=crop"
+                  alt="Hệ thống an ninh thông minh tổ hợp văn phòng hạng A"
+                  class="h-24 w-28 shrink-0 rounded-lg object-cover"
+                />
+                <div class="min-w-0">
+                  <span class="inline-block rounded bg-aanex-orange px-2 py-0.5 text-[11px] font-semibold text-white">An ninh thông minh</span>
+                  <h3 class="mt-1.5 text-sm font-bold text-slate-900">Tổ hợp Văn phòng Hạng A</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-aanex-gray">
+                    Triển khai kiểm soát ra vào sinh trắc học, camera AI và trung tâm giám sát an ninh tập trung.
+                  </p>
+                </div>
+              </article>
+
+              <article class="flex gap-4 rounded-xl border border-aanex-border bg-aanex-light p-3.5 transition-shadow hover:shadow-md">
+                <img
+                  src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop"
+                  alt="Hệ thống làm mát và báo cháy sớm trung tâm dữ liệu kho lạnh"
+                  class="h-24 w-28 shrink-0 rounded-lg object-cover"
+                />
+                <div class="min-w-0">
+                  <span class="inline-block rounded bg-aanex-navy px-2 py-0.5 text-[11px] font-semibold text-white">Năng lượng &amp; Kho lạnh</span>
+                  <h3 class="mt-1.5 text-sm font-bold text-slate-900">Trung tâm Dữ liệu &amp; Kho lạnh</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-aanex-gray">
+                    Giải pháp điều hòa chính xác, busway công suất lớn và báo cháy hút khí sớm ASD giám sát liên tục.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Right: Thư viện ảnh 3x3 -->
+          <div>
+            <div class="border-b border-aanex-border pb-3">
+              <h2 class="tracking-[-0.02em] text-xl font-bold uppercase text-aanex-navy sm:text-2xl">THƯ VIỆN ẢNH</h2>
+              <div class="mt-1.5 flex items-center gap-1">
+                <span class="h-1 w-12 rounded-full bg-aanex-orange"></span>
+                <span class="h-1 w-4 rounded-full bg-aanex-navy"></span>
+              </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-3 gap-2.5">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400&auto=format&fit=crop" alt="Công trình cao ốc AANEX" class="aspect-[4/3] w-full rounded-lg object-cover" />
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=400&auto=format&fit=crop" alt="Kỹ thuật viên kiểm tra hệ thống" class="aspect-[4/3] w-full rounded-lg object-cover" />
+              <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop" alt="Phòng máy trung tâm dữ liệu" class="aspect-[4/3] w-full rounded-lg object-cover" />
+              <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=400&auto=format&fit=crop" alt="Tổ hợp văn phòng hiện đại" class="aspect-[4/3] w-full rounded-lg object-cover" />
+              <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=400&auto=format&fit=crop" alt="Trung tâm điều hành giám sát" class="aspect-[4/3] w-full rounded-lg object-cover" />
+              <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?q=80&w=400&auto=format&fit=crop" alt="Kho bãi công nghiệp quy mô lớn" class="aspect-[4/3] w-full rounded-lg object-cover" />
+              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop" alt="Bo mạch điều khiển thông minh" class="aspect-[4/3] w-full rounded-lg object-cover" />
+              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop" alt="Kỹ sư vận hành thiết bị" class="aspect-[4/3] w-full rounded-lg object-cover" />
+              <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=400&auto=format&fit=crop" alt="Thi công hạ tầng cơ điện" class="aspect-[4/3] w-full rounded-lg object-cover" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 5. SẢN PHẨM & GIẢI PHÁP CHỦ LỰC (4 SẢN PHẨM MỚI) ======================== -->
+    <section id="san-pham" class="bg-aanex-muted py-14 sm:py-16 scroll-mt-20">
+      <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div class="text-center">
+          <h2 class="tracking-[-0.02em] text-2xl font-bold uppercase text-aanex-navy sm:text-3xl">SẢN PHẨM</h2>
+          <div class="mx-auto mt-3 flex max-w-xs items-center justify-center gap-2">
+            <span class="h-px flex-1 bg-slate-300"></span>
+            <span class="h-1.5 w-12 rounded-full bg-aanex-orange"></span>
+            <span class="h-px flex-1 bg-slate-300"></span>
+          </div>
+          <p class="mx-auto mt-3 max-w-2xl text-sm text-aanex-gray">
+            Danh mục thiết bị &amp; giải pháp báo cháy sớm công nghệ Thụy Sĩ do AANEX tư vấn và triển khai
+          </p>
+        </div>
+
+        <!-- 4 Product Cards (được render đồng bộ từ data/products.js) -->
+        <div id="product-grid" class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- ======================== 6. NHỮNG THÀNH TỰU ĐẠT ĐƯỢC (45% / 55%) ======================== -->
+    <section id="thanh-tuu" class="bg-slate-200/75 py-14 sm:py-16 scroll-mt-20">
+      <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div class="grid items-center gap-10 lg:grid-cols-12">
+          <!-- Left: Stats -->
+          <div class="lg:col-span-5">
+            <h2 class="tracking-[-0.02em] text-2xl font-bold uppercase text-aanex-navy sm:text-3xl">
+              NHỮNG THÀNH TỰU ĐẠT ĐƯỢC
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-slate-700">
+              Những con số thực tế khẳng định năng lực triển khai và sự tin tưởng của khách hàng dành cho AANEX trên toàn quốc.
+            </p>
+
+            <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2">
+              <div class="rounded-xl bg-white p-4 shadow-sm">
+                <div class="text-2xl font-bold text-aanex-navy tabular-nums">10+</div>
+                <div class="mt-1 text-xs font-semibold text-aanex-gray">Năm kinh nghiệm</div>
+              </div>
+              <div class="rounded-xl bg-white p-4 shadow-sm">
+                <div class="text-2xl font-bold text-aanex-orange tabular-nums">150+</div>
+                <div class="mt-1 text-xs font-semibold text-aanex-gray">Dự án hoàn thành</div>
+              </div>
+              <div class="rounded-xl bg-white p-4 shadow-sm">
+                <div class="text-2xl font-bold text-aanex-orange tabular-nums">98%</div>
+                <div class="mt-1 text-xs font-semibold text-aanex-gray">Khách hàng hài lòng</div>
+              </div>
+              <div class="rounded-xl bg-white p-4 shadow-sm">
+                <div class="text-2xl font-bold text-aanex-navy tabular-nums">24/7</div>
+                <div class="mt-1 text-xs font-semibold text-aanex-gray">Hỗ trợ kỹ thuật</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 4 Core Systems Showcase -->
+          <div class="lg:col-span-7">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div class="rounded-xl border border-aanex-border bg-white p-5">
+                <h3 class="text-sm font-extrabold uppercase text-aanex-navy">Hệ thống PCCC</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-aanex-gray">Báo cháy sớm ASD, báo cháy địa chỉ, chữa cháy tự động bảo vệ tài sản.</p>
+              </div>
+              <div class="rounded-xl border border-aanex-border bg-white p-5">
+                <h3 class="text-sm font-extrabold uppercase text-aanex-navy">Kiểm soát an ninh</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-aanex-gray">Kiểm soát ra vào sinh trắc học, camera AI và quản lý an ninh tập trung.</p>
+              </div>
+              <div class="rounded-xl border border-aanex-border bg-white p-5">
+                <h3 class="text-sm font-extrabold uppercase text-aanex-navy">Hệ thống điện</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-aanex-gray">Điện công nghiệp, busway công suất lớn và quản lý năng lượng tối ưu.</p>
+              </div>
+              <div class="rounded-xl border border-aanex-border bg-white p-5">
+                <h3 class="text-sm font-extrabold uppercase text-aanex-navy">Cơ điện lạnh</h3>
+                <p class="mt-1.5 text-xs leading-relaxed text-aanex-gray">Kho lạnh công nghiệp và điều hòa chính xác hiệu suất cao.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 7. ỨNG DỤNG TIÊU BIỂU (4 THẺ VÁT GÓC) ======================== -->
+    <section id="ung-dung" class="bg-white py-14 sm:py-16 scroll-mt-20">
+      <div class="mx-auto max-w-[1240px] px-4 sm:px-6">
+        <div class="text-center">
+          <h2 class="tracking-[-0.02em] text-2xl font-bold uppercase text-aanex-navy sm:text-3xl">ỨNG DỤNG TIÊU BIỂU</h2>
+          <div class="mx-auto mt-2 flex justify-center gap-1">
+            <span class="h-1 w-14 rounded-full bg-aanex-orange"></span>
+            <span class="h-1 w-5 rounded-full bg-aanex-navy"></span>
+          </div>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="#prod-kho-lanh" class="chamfer-card group relative block h-64 overflow-hidden rounded-xl bg-aanex-navy">
+            <img src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?q=80&w=600&auto=format&fit=crop" alt="Ứng dụng báo cháy sớm cho kho lạnh" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-aanex-dark/90 via-aanex-dark/30 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-8 text-white">
+              <h3 class="text-sm font-bold leading-snug">Bảo vệ cháy sớm kho lạnh &amp; logistics</h3>
+            </div>
+          </a>
+
+          <a href="#prod-do-nhay-cao" class="chamfer-card group relative block h-64 overflow-hidden rounded-xl bg-aanex-navy">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=600&auto=format&fit=crop" alt="Ứng dụng báo cháy độ nhạy cao cho Data Center" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-aanex-dark/90 via-aanex-dark/30 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-8 text-white">
+              <h3 class="text-sm font-bold leading-snug">Trung tâm dữ liệu (Data Center)</h3>
+            </div>
+          </a>
+
+          <a href="#prod-asd" class="chamfer-card group relative block h-64 overflow-hidden rounded-xl bg-aanex-navy">
+            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=600&auto=format&fit=crop" alt="Ứng dụng ASD cho nhà máy sản xuất công nghệ cao" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-aanex-dark/90 via-aanex-dark/30 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-8 text-white">
+              <h3 class="text-sm font-bold leading-snug">Nhà máy sản xuất công nghệ cao</h3>
+            </div>
+          </a>
+
+          <a href="#prod-dia-chi" class="chamfer-card group relative block h-64 overflow-hidden rounded-xl bg-aanex-navy">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop" alt="Ứng dụng báo cháy địa chỉ cho cao ốc văn phòng" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-aanex-dark/90 via-aanex-dark/30 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-8 text-white">
+              <h3 class="text-sm font-bold leading-snug">Tổ hợp văn phòng &amp; thương mại</h3>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== 8. FOOTER 3 CỘT & FORM LIÊN HỆ ======================== -->
+  <footer id="lien-he" class="border-t border-aanex-border bg-slate-200/80 scroll-mt-20">
+    <div class="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <!-- Column 1: Thông tin công ty -->
+        <div class="lg:col-span-4">
+          <img src="logo1.png" alt="AANEX Logo" class="h-10 w-auto object-contain" />
+          <h3 class="mt-4 text-sm font-extrabold uppercase text-aanex-navy">CÔNG TY AANEX</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">
+            Giải pháp kỹ thuật toàn diện trong lĩnh vực PCCC – Cơ điện – An ninh – Năng lượng.
+          </p>
+          <ul class="mt-3 space-y-1 text-sm text-slate-700">
+            <li class="flex items-center gap-2"><strong>Hotline (24/7):</strong> <a href="tel:19006868" class="inline-flex min-h-[44px] items-center font-bold text-aanex-orange hover:underline">1900 6868</a></li>
+            <li class="flex items-center gap-2"><strong>Email:</strong> <a href="mailto:contact@aanex.vn" class="inline-flex min-h-[44px] items-center font-medium text-aanex-navy hover:underline">contact@aanex.vn</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 2: Điều hướng & Chính sách -->
+        <div class="lg:col-span-3">
+          <h3 class="text-sm font-extrabold uppercase text-aanex-navy">DANH MỤC &amp; CHÍNH SÁCH</h3>
+          <ul class="mt-3 flex flex-col">
+            <li><a href="#gioi-thieu" class="inline-flex min-h-[44px] items-center text-sm text-slate-700 hover:text-aanex-orange">Giới thiệu AANEX</a></li>
+            <li><a href="#san-pham" class="inline-flex min-h-[44px] items-center text-sm text-slate-700 hover:text-aanex-orange">Sản phẩm báo cháy sớm</a></li>
+            <li><a href="#du-an" class="inline-flex min-h-[44px] items-center text-sm text-slate-700 hover:text-aanex-orange">Dự án tiêu biểu</a></li>
+            <li><a href="#nang-luc" class="inline-flex min-h-[44px] items-center text-sm text-slate-700 hover:text-aanex-orange">Tiêu chuẩn &amp; Năng lực</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Form liên hệ tư vấn -->
+        <div class="lg:col-span-5">
+          <h3 class="text-sm font-extrabold uppercase text-aanex-navy">ĐĂNG KÝ TƯ VẤN GIẢI PHÁP</h3>
+          <form id="contact-form" class="mt-4 space-y-3 rounded-2xl border border-aanex-border bg-white p-5 shadow-sm">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label for="fullname" class="sr-only">Họ và tên</label>
+                <input id="fullname" type="text" required placeholder="Họ và tên *" class="w-full min-h-[44px] rounded-lg border border-slate-300 px-3 text-sm text-slate-900 focus:border-aanex-navy focus:outline-none" />
+              </div>
+              <div>
+                <label for="phone" class="sr-only">Số điện thoại hoặc Email</label>
+                <input id="phone" type="text" required placeholder="Số điện thoại / Email *" class="w-full min-h-[44px] rounded-lg border border-slate-300 px-3 text-sm text-slate-900 focus:border-aanex-navy focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label for="service" class="sr-only">Sản phẩm quan tâm</label>
+              <select id="service" class="w-full min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-aanex-navy focus:outline-none">
+                <option value="SẢN PHẨM ASD">SẢN PHẨM ASD (SecuriSmoke ASD)</option>
+                <option value="BÁO CHÁY KHO LẠNH">BÁO CHÁY KHO LẠNH (ASD 535/533/531)</option>
+                <option value="BÁO CHÁY ĐỊA CHỈ">BÁO CHÁY ĐỊA CHỈ (Securiton)</option>
+                <option value="BÁO CHÁY ĐỘ NHẠY CAO">BÁO CHÁY ĐỘ NHẠY CAO (HSSD / HSHD)</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" class="sr-only">Nội dung yêu cầu</label>
+              <textarea id="message" rows="2" placeholder="Mô tả nhu cầu hoặc quy mô công trình..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-aanex-navy focus:outline-none"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="submit" class="inline-flex min-h-[44px] items-center rounded-lg bg-aanex-orange px-5 text-sm font-bold text-white transition-colors hover:bg-aanex-orangeHover">
+                Gửi yêu cầu tư vấn
+              </button>
+              <span id="form-feedback" class="hidden text-xs font-semibold text-emerald-700">✓ Đã ghi nhận! Kỹ sư AANEX sẽ liên hệ sớm.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="bg-aanex-navy py-3.5 text-center text-xs text-white/90">
+      <div class="mx-auto max-w-[1240px] px-4">
+        Copyright 2026 &copy; <strong>AANEX</strong> — Giải pháp kỹ thuật toàn diện &amp; bền vững.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== FLOATING WIDGETS ======================== -->
+  <!-- Desktop Floating Pills -->
+  <div class="fixed bottom-5 left-5 z-40 hidden flex-col gap-2 lg:flex">
+    <a href="tel:19006868" class="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-aanex-orange px-4 text-xs font-bold text-white shadow-lg transition-transform hover:scale-105">
+      <span>Hotline: 1900 6868</span>
+    </a>
+  </div>
+  <a
+    href="#top"
+    aria-label="Lên đầu trang"
+    class="fixed bottom-5 right-5 z-40 hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-white/30 bg-aanex-navy text-white shadow-lg transition-colors hover:bg-aanex-orange lg:inline-flex"
+  >
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg>
+  </a>
+
+  <!-- Mobile Fixed Bottom 4-Action Bar -->
+  <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-slate-200 bg-white shadow-lg lg:hidden">
+    <a href="tel:19006868" class="inline-flex min-h-[48px] flex-col items-center justify-center text-[11px] font-semibold text-aanex-navy hover:bg-aanex-muted">
+      <span>Gọi điện</span>
+    </a>
+    <a href="mailto:contact@aanex.vn" class="inline-flex min-h-[48px] flex-col items-center justify-center border-l border-slate-200 text-[11px] font-semibold text-aanex-navy hover:bg-aanex-muted">
+      <span>Email</span>
+    </a>
+    <a href="#san-pham" class="inline-flex min-h-[48px] flex-col items-center justify-center border-l border-slate-200 text-[11px] font-semibold text-aanex-orange hover:bg-aanex-muted">
+      <span>Sản phẩm</span>
+    </a>
+    <a href="#lien-he" class="inline-flex min-h-[48px] flex-col items-center justify-center border-l border-slate-200 bg-aanex-navy text-[11px] font-bold text-white">
+      <span>Tư vấn</span>
+    </a>
+  </div>
+
+  <script src="data/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function renderHomeProducts() {
+      const grid = document.getElementById('product-grid');
+      const products = window.AANEX_PRODUCTS || [];
+      if (!grid || products.length === 0) return;
+
+      grid.innerHTML = products
+        .map(
+          (p) => `
+          <article id="prod-${p.id}" class="product-card flex flex-col rounded-2xl border border-aanex-border bg-white p-5 transition-all hover:-translate-y-1 hover:shadow-lg" data-keywords="${p.keywords}">
+            <a href="product.html?id=${p.id}" class="flex h-44 items-center justify-center overflow-hidden rounded-xl bg-aanex-light p-3">
+              <img src="${p.image}" alt="${p.name}" class="max-h-full w-auto object-contain transition-transform duration-300 hover:scale-105" />
+            </a>
+            <div class="mt-4 flex flex-1 flex-col">
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-aanex-orange">${p.badge}</span>
+              <h3 class="mt-1 text-base font-bold text-aanex-navy">
+                <a href="product.html?id=${p.id}" class="inline-flex min-h-[44px] items-center hover:text-aanex-orange">${p.name}</a>
+              </h3>
+              <p class="mt-2 flex-1 text-xs leading-relaxed text-aanex-gray">${p.shortDesc}</p>
+              <div class="mt-4 flex items-center justify-between gap-2 border-t border-aanex-border pt-3">
+                <a href="product.html?id=${p.id}" class="inline-flex min-h-[44px] items-center text-xs font-semibold text-aanex-navy hover:text-aanex-orange">
+                  Xem chi tiết →
+                </a>
+                <button
+                  type="button"
+                  data-product="${p.name}"
+                  class="quote-product-btn inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-aanex-navy px-3 text-xs font-semibold text-white transition-colors hover:bg-aanex-orange"
+                  aria-label="Yêu cầu tư vấn ${p.name}"
+                >
+                  + Tư vấn
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    })();
+  </script>
 </body>
 </html>

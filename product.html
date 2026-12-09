@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#24255C" />
+  <title>Chi tiết sản phẩm — AANEX</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            aanex: {
+              navy: '#24255C',
+              dark: '#1C1D4A',
+              orange: '#F05A28',
+              orangeHover: '#D94B1C',
+              light: '#F8F9FA',
+              muted: '#F1F5F9',
+              gray: '#475569',
+              border: '#E2E8F0',
+            },
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body { overflow-x: clip; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-aanex-light font-sans text-slate-900 antialiased pb-16 lg:pb-0">
+  <!-- Header đơn giản đồng bộ -->
+  <header class="sticky top-0 z-50 border-b border-aanex-border bg-white shadow-sm">
+    <div class="mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <a href="index.html" class="inline-flex min-h-[44px] items-center">
+        <img src="logo1.png" alt="AANEX Logo" class="h-9 w-auto object-contain" />
+      </a>
+      <nav aria-label="Điều hướng" class="flex items-center gap-2 sm:gap-4">
+        <a href="index.html#san-pham" class="inline-flex min-h-[44px] items-center rounded-lg px-3 text-sm font-semibold text-aanex-navy hover:bg-aanex-muted hover:text-aanex-orange">
+          ← Tất cả sản phẩm
+        </a>
+        <a href="#lien-he" class="inline-flex min-h-[44px] items-center rounded-lg bg-aanex-orange px-4 text-sm font-semibold text-white hover:bg-aanex-orangeHover">
+          Nhận báo giá
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-[1240px] px-4 py-10 sm:px-6 lg:py-14">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-aanex-gray">
+      <a href="index.html" class="inline-flex min-h-[44px] items-center hover:text-aanex-orange">Trang chủ</a>
+      <span>/</span>
+      <a href="index.html#san-pham" class="inline-flex min-h-[44px] items-center hover:text-aanex-orange">Sản phẩm</a>
+      <span>/</span>
+      <span id="bc-name" class="font-semibold text-aanex-navy">Đang tải...</span>
+    </nav>
+
+    <!-- Product Hero Detail -->
+    <div class="grid gap-8 rounded-2xl border border-aanex-border bg-white p-5 sm:p-8 lg:grid-cols-12">
+      <!-- Gallery -->
+      <div class="lg:col-span-5">
+        <div class="flex h-72 items-center justify-center overflow-hidden rounded-xl border border-aanex-border bg-aanex-light p-4 sm:h-80">
+          <img id="main-product-img" src="" alt="" class="max-h-full w-auto object-contain" />
+        </div>
+        <div id="thumb-gallery" class="mt-3 grid grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- Summary & CTA -->
+      <div class="lg:col-span-7 flex flex-col">
+        <span id="prod-badge" class="inline-flex w-fit rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-aanex-orange"></span>
+        <h1 id="prod-title" class="mt-3 text-2xl font-bold tracking-[-0.02em] text-aanex-navy sm:text-3xl"></h1>
+        <p id="prod-subtitle" class="mt-1 text-sm font-medium text-aanex-gray"></p>
+        <p id="prod-full-desc" class="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base"></p>
+
+        <h2 class="mt-6 text-sm font-bold uppercase tracking-wide text-aanex-navy">Tính năng nổi bật</h2>
+        <ul id="prod-highlights" class="mt-3 space-y-2 text-sm text-slate-700"></ul>
+
+        <div class="mt-8 flex flex-wrap gap-3 border-t border-aanex-border pt-6">
+          <button
+            id="btn-request-quote"
+            type="button"
+            class="quote-product-btn inline-flex min-h-[44px] items-center rounded-lg bg-aanex-orange px-6 text-sm font-semibold text-white transition-colors hover:bg-aanex-orangeHover"
+          >
+            Yêu cầu tư vấn &amp; báo giá
+          </button>
+          <a
+            id="btn-source-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center rounded-lg border border-aanex-border bg-white px-5 text-sm font-semibold text-aanex-navy transition-colors hover:bg-aanex-muted"
+          >
+            Xem tài liệu gốc ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specs & Applications -->
+    <div class="mt-8 grid gap-8 lg:grid-cols-12">
+      <section class="rounded-2xl border border-aanex-border bg-white p-6 lg:col-span-8">
+        <h2 class="text-lg font-bold tracking-[-0.015em] text-aanex-navy">Thông số kỹ thuật chi tiết</h2>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[460px] border-collapse text-left text-sm">
+            <tbody id="prod-specs" class="divide-y divide-aanex-border"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="rounded-2xl border border-aanex-border bg-white p-6 lg:col-span-4">
+        <h2 class="text-lg font-bold tracking-[-0.015em] text-aanex-navy">Ứng dụng tiêu biểu</h2>
+        <ul id="prod-apps" class="mt-4 space-y-2.5 text-sm text-slate-700"></ul>
+      </section>
+    </div>
+
+    <!-- Related Products -->
+    <section class="mt-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-aanex-navy">Sản phẩm &amp; giải pháp khác</h2>
+      <div id="related-grid" class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Consultation Footer Form -->
+  <footer id="lien-he" class="border-t border-aanex-border bg-slate-200/80">
+    <div class="mx-auto max-w-[1240px] px-4 py-12 sm:px-6">
+      <div class="grid gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <img src="logo1.png" alt="AANEX Logo" class="h-9 w-auto object-contain" />
+          <p class="mt-3 text-sm leading-relaxed text-slate-700">
+            CÔNG TY AANEX — Tư vấn thiết kế, cung cấp thiết bị báo cháy sớm Securiton và thi công hạ tầng kỹ thuật chuẩn quốc tế.
+          </p>
+          <p class="mt-3 text-sm text-slate-700">
+            Hotline: <a href="tel:19006868" class="inline-flex min-h-[44px] items-center font-bold text-aanex-orange">1900 6868</a>
+            &middot;
+            Email: <a href="mailto:contact@aanex.vn" class="inline-flex min-h-[44px] items-center font-semibold text-aanex-navy">contact@aanex.vn</a>
+          </p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="space-y-3 rounded-2xl border border-aanex-border bg-white p-5 shadow-sm">
+            <h3 class="text-base font-bold text-aanex-navy">Gửi yêu cầu tư vấn sản phẩm</h3>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input id="fullname" type="text" required placeholder="Họ và tên *" class="w-full min-h-[44px] rounded-lg border border-slate-300 px-3 text-sm" />
+              <input id="phone" type="text" required placeholder="Số điện thoại / Email *" class="w-full min-h-[44px] rounded-lg border border-slate-300 px-3 text-sm" />
+            </div>
+            <select id="service" aria-label="Sản phẩm quan tâm" class="w-full min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-sm">
+              <option value="SẢN PHẨM ASD">SẢN PHẨM ASD</option>
+              <option value="BÁO CHÁY KHO LẠNH">BÁO CHÁY KHO LẠNH</option>
+              <option value="BÁO CHÁY ĐỊA CHỈ">BÁO CHÁY ĐỊA CHỈ</option>
+              <option value="BÁO CHÁY ĐỘ NHẠY CAO">BÁO CHÁY ĐỘ NHẠY CAO</option>
+            </select>
+            <textarea id="message" rows="2" placeholder="Quy mô hoặc yêu cầu kỹ thuật..." class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="submit" class="inline-flex min-h-[44px] items-center rounded-lg bg-aanex-orange px-5 text-sm font-semibold text-white hover:bg-aanex-orangeHover">
+                Gửi yêu cầu
+              </button>
+              <span id="form-feedback" class="hidden text-xs font-semibold text-emerald-700">✓ Đã ghi nhận! Kỹ sư AANEX sẽ liên hệ sớm.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="bg-aanex-navy py-3 text-center text-xs text-white/90">
+      Copyright 2026 &copy; <strong>AANEX</strong> — Giải pháp kỹ thuật toàn diện.
+    </div>
+  </footer>
+
+  <script src="data/products.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function renderProductDetail() {
+      const products = window.AANEX_PRODUCTS || [];
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id') || 'asd';
+      const product = products.find((p) => p.id === id) || products[0];
+      if (!product) return;
+
+      document.title = `${product.name} — AANEX`;
+      document.getElementById('bc-name').textContent = product.name;
+      document.getElementById('prod-badge').textContent = product.badge;
+      document.getElementById('prod-title').textContent = product.name;
+      document.getElementById('prod-subtitle').textContent = product.subtitle;
+      document.getElementById('prod-full-desc').textContent = product.fullDesc;
+
+      const mainImg = document.getElementById('main-product-img');
+      mainImg.src = product.image;
+      mainImg.alt = product.name;
+
+      const btnQuote = document.getElementById('btn-request-quote');
+      btnQuote.setAttribute('data-product', product.name);
+      const serviceSelect = document.getElementById('service');
+      if (serviceSelect) serviceSelect.value = product.name;
+
+      const srcLink = document.getElementById('btn-source-link');
+      srcLink.href = product.sourceUrl;
+
+      // Gallery thumbnails
+      const thumbWrap = document.getElementById('thumb-gallery');
+      product.gallery.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'flex h-16 items-center justify-center overflow-hidden rounded-lg border border-aanex-border bg-aanex-light p-1 hover:border-aanex-orange';
+        btn.innerHTML = `<img src="${item.src}" alt="${item.alt}" class="max-h-full w-auto object-contain" />`;
+        btn.addEventListener('click', () => {
+          mainImg.src = item.src;
+          mainImg.alt = item.alt;
+        });
+        thumbWrap.appendChild(btn);
+      });
+
+      // Highlights
+      const hlList = document.getElementById('prod-highlights');
+      product.highlights.forEach((text) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2.5';
+        li.innerHTML = `<span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-50 text-xs font-bold text-aanex-orange">✓</span><span>${text}</span>`;
+        hlList.appendChild(li);
+      });
+
+      // Specs table
+      const specsBody = document.getElementById('prod-specs');
+      product.specs.forEach(([k, v]) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="w-48 py-3 pr-4 font-semibold text-aanex-navy">${k}</td><td class="py-3 text-slate-700 tabular-nums">${v}</td>`;
+        specsBody.appendChild(tr);
+      });
+
+      // Applications
+      const appsList = document.getElementById('prod-apps');
+      product.applications.forEach((app) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-2';
+        li.innerHTML = `<span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-aanex-orange"></span><span>${app}</span>`;
+        appsList.appendChild(li);
+      });
+
+      // Related products
+      const relatedGrid = document.getElementById('related-grid');
+      products
+        .filter((p) => p.id !== product.id)
+        .forEach((rel) => {
+          const card = document.createElement('a');
+          card.href = `product.html?id=${rel.id}`;
+          card.className = 'flex items-center gap-4 rounded-xl border border-aanex-border bg-white p-4 transition-shadow hover:shadow-md';
+          card.innerHTML = `
+            <img src="${rel.image}" alt="${rel.name}" class="h-16 w-16 shrink-0 rounded-lg bg-aanex-light object-contain p-1" />
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-aanex-orange">${rel.badge}</div>
+              <div class="truncate text-sm font-bold text-aanex-navy">${rel.name}</div>
+              <div class="mt-0.5 text-xs text-aanex-gray">Xem thông số →</div>
+            </div>
+          `;
+          relatedGrid.appendChild(card);
+        });
+    })();
+  </script>
+</body>
+</html>
