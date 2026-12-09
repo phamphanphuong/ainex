@@ -8,7 +8,9 @@ window.AANEX_PRODUCTS = [
     name: 'SẢN PHẨM ASD',
     subtitle: 'SecuriSmoke ASD 531 / 532 / 533 / 535',
     badge: 'Securiton Thụy Sĩ',
-    image: 'assets/products/asd-535.jpg',
+    image: 'assets/products/asd-535.webp',
+    imgWidth: 350,
+    imgHeight: 300,
     gallery: [
       { src: 'assets/products/asd-535.jpg', alt: 'Đầu báo khói kiểu hút SecuriSmoke ASD 535' },
       { src: 'assets/products/asd-531.jpg', alt: 'Đầu báo khói kiểu hút SecuriSmoke ASD 531' },
@@ -47,7 +49,9 @@ window.AANEX_PRODUCTS = [
     name: 'BÁO CHÁY KHO LẠNH',
     subtitle: 'Giải pháp ASD 535 / 533 / 531 cho kho lạnh sâu',
     badge: '-30°C đến +60°C',
-    image: 'assets/products/kho-lanh-1.png',
+    image: 'assets/products/kho-lanh-1.webp',
+    imgWidth: 640,
+    imgHeight: 323,
     gallery: [
       { src: 'assets/products/kho-lanh-1.png', alt: 'Giải pháp hệ thống báo cháy ASD cho kho lạnh' },
       { src: 'assets/products/kho-lanh-2.png', alt: 'Sơ đồ lắp đặt đường ống hút khí ASD trong kho lạnh' },
@@ -84,7 +88,9 @@ window.AANEX_PRODUCTS = [
     name: 'BÁO CHÁY ĐỊA CHỈ',
     subtitle: 'Hệ thống báo cháy địa chỉ Securiton',
     badge: 'SecuriFire Addressable',
-    image: 'assets/products/dia-chi-scp500.png',
+    image: 'assets/products/dia-chi-scp500.webp',
+    imgWidth: 151,
+    imgHeight: 147,
     gallery: [
       { src: 'assets/products/dia-chi-scp500.png', alt: 'Tủ trung tâm báo cháy 1 loop Securiton SCP 500' },
       { src: 'assets/products/dia-chi-mcd573x.png', alt: 'Đầu báo khói và nhiệt địa chỉ Securiton MCD 573X' },
@@ -119,7 +125,9 @@ window.AANEX_PRODUCTS = [
     name: 'BÁO CHÁY ĐỘ NHẠY CAO',
     subtitle: 'Hệ thống HSSD / ASD / VESDA siêu nhạy chuẩn NFPA 72',
     badge: 'Class A & B (EN 54-20)',
-    image: 'assets/products/do-nhay-cao-asd.png',
+    image: 'assets/products/do-nhay-cao-asd.webp',
+    imgWidth: 350,
+    imgHeight: 77,
     gallery: [
       { src: 'assets/products/do-nhay-cao-asd.png', alt: 'Thiết bị báo cháy độ nhạy cao ASD Securiton' },
       { src: 'assets/products/do-nhay-cao-dc.webp', alt: 'Ứng dụng báo cháy độ nhạy cao trong trung tâm dữ liệu' },
