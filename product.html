@@ -77,15 +77,6 @@
           >
             Yêu cầu tư vấn &amp; báo giá
           </button>
-          <a
-            id="btn-source-link"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center rounded-lg border border-aanex-border bg-white px-5 text-sm font-semibold text-aanex-navy transition-colors hover:bg-aanex-muted"
-          >
-            Xem tài liệu gốc ↗
-          </a>
         </div>
       </div>
     </div>
@@ -198,9 +189,6 @@
       btnQuote.setAttribute('data-product', product.name);
       const serviceSelect = document.getElementById('service');
       if (serviceSelect) serviceSelect.value = product.name;
-
-      const srcLink = document.getElementById('btn-source-link');
-      srcLink.href = product.sourceUrl;
 
       // Gallery thumbnails
       const thumbWrap = document.getElementById('thumb-gallery');

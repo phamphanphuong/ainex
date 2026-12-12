@@ -17,7 +17,6 @@ window.AANEX_PRODUCTS = [
       { src: 'assets/products/asd-532.jpg', alt: 'Đầu báo khói kiểu hút SecuriSmoke ASD 532' },
       { src: 'assets/products/asd-hd.jpg', alt: 'Đầu báo khói SecuriSmoke ASD Heavy Duty' },
     ],
-    sourceUrl: 'https://www.securiton.com/en/product/securismoke-asd-0',
     keywords: 'asd securismoke 531 532 533 535 hd hút khói sớm pipeflow',
     shortDesc:
       'Đầu báo khói kiểu hút chủ động (Aspirating Smoke Detector) phát triển tại Thụy Sĩ, sản xuất tại Đức. Độ nhạy tới 0.002 % obs/m, vận hành êm ái và chống bụi/tia nước mạnh.',
@@ -57,7 +56,6 @@ window.AANEX_PRODUCTS = [
       { src: 'assets/products/kho-lanh-2.png', alt: 'Sơ đồ lắp đặt đường ống hút khí ASD trong kho lạnh' },
       { src: 'assets/products/asd-535.jpg', alt: 'Thiết bị trung tâm SecuriSmoke ASD 535' },
     ],
-    sourceUrl: 'https://gvsi.vn/giai-phap-he-thong-bao-chay-asd-535-asd-533-asd-531-cho-kho-lanh',
     keywords: 'kho lạnh cold storage âm sâu asd 535 533 531 pipeflow chống đóng băng',
     shortDesc:
       'Giải pháp chuyên dụng cho kho lạnh âm sâu (-30°C đến +60°C), dùng mạng ống lấy mẫu không khí kết hợp cảm biến giám sát lưu lượng khí chống nghẹt băng.',
@@ -95,7 +93,6 @@ window.AANEX_PRODUCTS = [
       { src: 'assets/products/dia-chi-scp500.png', alt: 'Tủ trung tâm báo cháy 1 loop Securiton SCP 500' },
       { src: 'assets/products/dia-chi-mcd573x.png', alt: 'Đầu báo khói và nhiệt địa chỉ Securiton MCD 573X' },
     ],
-    sourceUrl: 'https://gvsi.vn/giai-phap-he-thong-bao-chay-dia-chi-securiton',
     keywords: 'báo cháy địa chỉ securiton scp 500 2000 3000 mcd 573x beam erhs0712 mcp 545',
     shortDesc:
       'Hệ thống báo cháy địa chỉ Securiton thông minh (tủ SCP 500 / 2000 / 3000, đầu báo MCD 573X, đầu beam IP65 5–200 m), định vị chính xác từng điểm sự cố.',
@@ -132,7 +129,6 @@ window.AANEX_PRODUCTS = [
       { src: 'assets/products/do-nhay-cao-asd.png', alt: 'Thiết bị báo cháy độ nhạy cao ASD Securiton' },
       { src: 'assets/products/do-nhay-cao-dc.webp', alt: 'Ứng dụng báo cháy độ nhạy cao trong trung tâm dữ liệu' },
     ],
-    sourceUrl: 'https://gvsi.vn/giai-phap-bao-chay-do-nhay-cao',
     keywords: 'độ nhạy cao hssd asd vesda hshd siêu nhạy nfpa 72 data center rack server',
     shortDesc:
       'Giải pháp phát hiện cháy siêu nhạy (HSSD / ASD / VESDA) đạt chuẩn EN 54-20 Class A, B và NFPA 72, bảo vệ liên tục cho Data Center, phòng sạch và tủ Rack.',
